@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\BeneficiariesController;
 use App\Http\Controllers\CategoriesController;
-use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ComparisonsController;
+use App\Http\Controllers\GoalsController;
+use App\Http\Controllers\GraphsController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\LabelsController;
 use App\Http\Controllers\RecurrencesController;
@@ -17,7 +19,23 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     // Désactive l’uri /
-    Route::controller(DashboardController::class)
+    Route::controller(GoalsController::class)
+        ->prefix('goals')
+        ->group(function () {
+            Route::get('/', 'index')->name('home');
+            Route::post('/filter', 'filter')->name('dashboard_filter');
+        });
+
+    // Désactive l’uri /
+    Route::controller(GraphsController::class)
+        ->prefix('graphs')
+        ->group(function () {
+            Route::get('/', 'index')->name('home');
+            Route::post('/filter', 'filter')->name('dashboard_filter');
+        });
+
+    // Désactive l’uri /
+    Route::controller(ComparisonsController::class)
         ->prefix('dashboard')
         ->group(function () {
             Route::get('/', 'index')->name('home');

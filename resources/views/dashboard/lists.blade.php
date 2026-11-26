@@ -69,7 +69,7 @@
         tabindex="0"
     >
         <div id="general-wrapper" class="mt-5 list-wrapper">
-            @include('dashboard.graphs')
+            @include('graphs.graphs')
         </div>
     </div>
 
@@ -81,7 +81,7 @@
         tabindex="0"
     >
         <div class="mt-4">
-            @include('dashboard.comparisons')
+            @include('comparisons.comparisons')
         </div>
     </div>
 
@@ -93,7 +93,7 @@
         tabindex="0"
     >
         <div class="mt-4">
-            @include('dashboard.goals')
+            @include('goals.goals')
         </div>
     </div>
 

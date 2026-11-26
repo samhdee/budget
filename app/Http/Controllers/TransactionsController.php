@@ -26,12 +26,18 @@ class TransactionsController extends Controller
         $now = Carbon::now();
 
         return view('transactions.index', [
-            'transactions' => Transaction::getList(['sign' => 'negative', 'month' => $now->format('Y-m')]),
+            'transactions' => Transaction::getList([
+                'sign' => AmountSign::negative->value,
+                'month' => $now->format('Y-m')
+            ]),
             'beneficiaries' => Beneficiary::getDropdownList(),
             'categories' => Category::getDropdownList(),
             'labels' => Label::getDropdownList(),
             'first_date' => Transaction::getFirstDate(),
-            'transactions_total' => Transaction::getMonthTotal(['sign' => 'negative', 'month' => $now->format('Y-m')]),
+            'transactions_total' => Transaction::getMonthTotal([
+                'sign' => AmountSign::negative->value,
+                'month' => $now->format('Y-m')
+            ]),
         ]);
     }
 

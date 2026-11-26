@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\AmountSign;
 use App\Models\Beneficiary;
 use App\Models\Category;
 use App\Models\Label;
@@ -44,7 +45,7 @@ class DashboardController extends Controller
         return [
             'expanses' => Transaction::getList(
                 [
-                    'sign' => 'negative',
+                    'sign' => AmountSign::negative->value,
                     'date_start' => $date_start,
                     'date_end' => $date_end,
                 ],
@@ -52,7 +53,7 @@ class DashboardController extends Controller
             ),
             'revenus' => Transaction::getList(
                 [
-                    'sign' => 'positive',
+                    'sign' => AmountSign::positive->value,
                     'date_start' => $date_start,
                     'date_end' => $date_end,
                 ],
@@ -60,7 +61,7 @@ class DashboardController extends Controller
             ),
             'previous_month_expanses' => Transaction::getList(
                 [
-                    'sign' => 'negative',
+                    'sign' => AmountSign::negative->value,
                     'date_start' => $previous_month_start,
                     'date_end' => $previous_month_end,
                 ],

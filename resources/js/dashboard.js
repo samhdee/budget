@@ -100,6 +100,7 @@ const reload_dashboard = async () => {
         }},
         response => {
             $('#transac-global-wrapper').html(response);
+
             if ($('#dashboard-rev-exp-chart').length > 0) {
                 init_rev_exp_chart();
             }
@@ -123,6 +124,10 @@ const reload_dashboard = async () => {
             if ($('#dashboard-exp-loisirs-chart').length > 0) {
                 init_exp_loisirs_chart();
             }
+
+            $('.dashboard-exp-by-label').each(function (i, el) {
+                get_bar_chart($(el).attr('id'));
+            });
         }
     ).promise();
 }
