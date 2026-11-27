@@ -22,7 +22,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::controller(GoalsController::class)
         ->prefix('goals')
         ->group(function () {
-            Route::get('/', 'index')->name('home');
+            Route::get('/', 'index')->name('goals_index');
             Route::post('/filter', 'filter')->name('dashboard_filter');
         });
 
@@ -30,7 +30,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::controller(GraphsController::class)
         ->prefix('graphs')
         ->group(function () {
-            Route::get('/', 'index')->name('home');
+            Route::get('/', 'index')->name('graphs_index');
             Route::post('/filter', 'filter')->name('dashboard_filter');
         });
 
@@ -38,7 +38,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::controller(ComparisonsController::class)
         ->prefix('dashboard')
         ->group(function () {
-            Route::get('/', 'index')->name('home');
+            Route::get('/', 'index')->name('comparisons_index');
             Route::post('/filter', 'filter')->name('dashboard_filter');
         });
 

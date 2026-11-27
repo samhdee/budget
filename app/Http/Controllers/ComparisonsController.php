@@ -18,7 +18,7 @@ class ComparisonsController extends Controller
 
     public function index()
     {
-        return view('dashboard.index', $this->getIndexData());
+        return view('comparisons.index', $this->getIndexData());
     }
 
     public function filter(Request $request)

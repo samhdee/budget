@@ -14,11 +14,10 @@ use Illuminate\Http\Request;
 
 class GraphsController extends Controller
 {
-    protected const int EXP_PER_PAGE = 25;
 
     public function index()
     {
-        return view('dashboard.index', $this->getIndexData());
+        return view('graphs.index', $this->getIndexData());
     }
 
     public function filter(Request $request)

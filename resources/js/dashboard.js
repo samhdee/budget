@@ -96,7 +96,7 @@ const reload_dashboard = async () => {
         'dashboard/filter',
         {filters: {
             date_start: $('#transac-date-select').val(),
-            active_tab: $('#transactions-tabs .nav-link.active').prop('id'),
+            active_tab: $('#goals-tabs .nav-link.active').prop('id'),
         }},
         response => {
             $('#transac-global-wrapper').html(response);
@@ -167,7 +167,7 @@ $(function () {
     });
 
     $(document).on('click', '#modal-transac-form *[type="submit"], #modal-transac-bulk-form *[type="submit"]', () => {
-        const active_tab = $('#transactions-tabs .nav-link.active').prop('id');
+        const active_tab = $('#goals-tabs .nav-link.active').prop('id');
         reload_dashboard().then(() => {
             $(`#${active_tab}`).trigger('click');
         });

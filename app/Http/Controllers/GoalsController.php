@@ -14,11 +14,10 @@ use Illuminate\Http\Request;
 
 class GoalsController extends Controller
 {
-    protected const int EXP_PER_PAGE = 25;
 
     public function index()
     {
-        return view('dashboard.index', $this->getIndexData());
+        return view('goals.index', $this->getIndexData());
     }
 
     public function filter(Request $request)
@@ -35,12 +34,6 @@ class GoalsController extends Controller
         $date_end = !empty($filters['date_start'])
             ? Carbon::parse($date_start)->endOfMonth()->format('Y-m-d')
             : Carbon::now()->endOfMonth()->format('Y-m-d');
-
-        $previous_month = !empty($filters['date_start'])
-            ? Carbon::parse($date_start)->subMonth()
-            : Carbon::now()->subMonth();
-        $previous_month_start = $previous_month->clone()->startOfMonth()->format('Y-m-d');
-        $previous_month_end = $previous_month->clone()->endOfMonth()->format('Y-m-d');
 
         return [
             'expanses' => Transaction::getList(
@@ -59,15 +52,6 @@ class GoalsController extends Controller
                 ],
                 false
             ),
-            'previous_month_expanses' => Transaction::getList(
-                [
-                    'sign' => AmountSign::negative->value,
-                    'date_start' => $previous_month_start,
-                    'date_end' => $previous_month_end,
-                ],
-                false
-            ),
-            'active_recurrences' => TransacRecurringPattern::getList(),
             'filter_date_start' => $date_start,
             'filter_date_end' => $date_end,
             'beneficiaries' => Beneficiary::getDropdownList(),

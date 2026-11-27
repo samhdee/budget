@@ -15,7 +15,7 @@
 
 @section('content')
     <div id="dashboard-wrapper">
-        <h1>Dashboard</h1>
+        <h1>Comparaisons</h1>
 
         @php
             $now = Carbon::now();
@@ -40,12 +40,7 @@
         </select>
 
         <div id="transac-global-wrapper">
-            @include('dashboard.lists')
+            @include('comparisons.comparisons')
         </div>
     </div>
-
-    @include('transactions.modal_form')
-    @include('transactions.modal_bulk_form')
-    @include('transactions.modal_bulk_delete_form')
-    @include('beneficiaries.modal_form')
 @endsection

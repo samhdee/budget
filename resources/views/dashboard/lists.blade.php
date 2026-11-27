@@ -93,7 +93,7 @@
         tabindex="0"
     >
         <div class="mt-4">
-            @include('goals.goals')
+            @include('goals.charges')
         </div>
     </div>
 
