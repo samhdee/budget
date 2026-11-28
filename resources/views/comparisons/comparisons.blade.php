@@ -1,6 +1,6 @@
 <div>
     @php
-        $expanses_by_labels = [];
+        use Carbon\Carbon;$expanses_by_labels = [];
 
         foreach ($labels as $label) {
             $expanses_label = $expanses->filter(function ($transaction) use ($label) {
@@ -16,7 +16,7 @@
             })->values();
 
             $expanses_by_labels[$label->appellation] = [
-                'labels' => ['Mois courant', 'Mois précédent'],
+                'labels' => ['Mois courant', Carbon::parse($date_compare)->format('F')],
                 'values' => [
                     abs($expanses_label->sum('amount')),
                     abs($last_month_exp_label->sum('amount')),

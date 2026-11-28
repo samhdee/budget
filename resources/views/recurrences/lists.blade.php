@@ -45,7 +45,7 @@
     </li>
 </ul>
 
-<div class="tab-content" id="recurrences-tab-content">
+<div id="recurrences-tab-content" class="tab-content">
     <div
         id="recurrences-active-tab-pane"
         class="tab-pane fade show active"

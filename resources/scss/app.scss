@@ -9,7 +9,7 @@
 @import "tables";
 
 :root {
-  color-scheme: dark;
+    color-scheme: dark;
 }
 
 body {
@@ -114,5 +114,15 @@ body {
 
     .select2-dropdown {
         background: $body-bg;
+    }
+
+    canvas {
+        &.line-chart {
+            max-height: 300px;
+        }
+    }
+
+    .month-select {
+        width: 200px;
     }
 }

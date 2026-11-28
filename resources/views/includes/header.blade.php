@@ -7,10 +7,28 @@
         <ul class="navbar-nav">
             <li>
                 <a
-                    class="nav-link {{ str_starts_with (Route::currentRouteName(), 'home') ? 'active' : '' }}"
-                    href="{{ route('home') }}"
+                    class="nav-link {{ str_starts_with (Route::currentRouteName(), 'goals_') ? 'active' : '' }}"
+                    href="{{ route('goals_index') }}"
                 >
-                    Dashboard
+                    Goals
+                </a>
+            </li>
+
+            <li class="ms-1">
+                <a
+                    class="nav-link {{ str_starts_with (Route::currentRouteName(), 'graphs_') ? 'active' : '' }}"
+                    href="{{ route('graphs_index') }}"
+                >
+                    Graphs
+                </a>
+            </li>
+
+            <li class="ms-1">
+                <a
+                    class="nav-link {{ str_starts_with (Route::currentRouteName(), 'comparisons_') ? 'active' : '' }}"
+                    href="{{ route('comparisons_index') }}"
+                >
+                    Comparaisons
                 </a>
             </li>
 

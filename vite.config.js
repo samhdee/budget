@@ -6,12 +6,13 @@ export default defineConfig({
         laravel({
             input: [
                 'resources/scss/app.scss',
-                'resources/scss/dashboard.scss',
                 'resources/scss/recurrences.scss',
                 'resources/js/app.js',
                 'resources/js/beneficiaries.js',
                 'resources/js/categories.js',
-                'resources/js/dashboard.js',
+                'resources/js/comparisons.js',
+                'resources/js/goals.js',
+                'resources/js/graphs.js',
                 'resources/js/helpers/filters.js',
                 'resources/js/helpers/forms.js',
                 'resources/js/recurrences.js',
