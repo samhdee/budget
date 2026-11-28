@@ -1,7 +1,7 @@
 @php
     use App\Models\Category;
     use App\Models\Label;
-    use App\Models\Transaction;
+    use App\Models\Transaction;use Carbon\Carbon;
 @endphp
 
 <div class="row justify-content-between">
@@ -26,7 +26,7 @@
                 @endif
 
                 @php
-                    $total = abs($category->monthExpanses()->sum('amount'));
+                    $total = abs($category->monthExpanses($current_month)->sum('amount'));
                     $percentage = 100 * $total / $category->goal;
                     $color_class = 'text-';
 
@@ -62,28 +62,28 @@
     </div>
 
     @php
-        $expanses_charges = $expanses->filter(function ($item) {
+        $expanses_loisirs = $expanses->filter(function ($item) {
             return $item->labels->isNotEmpty()
                 && !empty($item->category)
                 && str_starts_with($item->category->appellation, 'Loisirs');
         })->values();
 
         /** @var Transaction $related_expanses */
-        foreach ($expanses_charges as $related_expanses) {
-            /** @var Label $label_charge */
-            foreach ($related_expanses->labels as $label_charge) {
-                if (empty($label_charge->goal)) {
+        foreach ($expanses_loisirs as $related_expanses) {
+            /** @var Label $label_loisir */
+            foreach ($related_expanses->labels as $label_loisir) {
+                if (empty($label_loisir->goal)) {
                     continue;
                 }
 
-                if (empty($labels_charges[$label_charge->id])) {
-                    $labels_charges[$label_charge->id] = [
-                        'appellation' => $label_charge->appellation,
+                if (empty($labels_loisirs[$label_loisir->id])) {
+                    $labels_loisirs[$label_loisir->id] = [
+                        'appellation' => $label_loisir->appellation,
                         'amount' => abs($related_expanses->amount),
-                        'goal' => $label_charge->goal,
+                        'goal' => $label_loisir->goal,
                     ];
                 } else {
-                    $labels_charges[$label_charge->id]['amount'] += abs($related_expanses->amount);
+                    $labels_loisirs[$label_loisir->id]['amount'] += abs($related_expanses->amount);
                 }
             }
         }
@@ -103,9 +103,9 @@
             </thead>
 
             <tbody>
-            @foreach ($labels_charges as $label_charge)
+            @foreach ($labels_loisirs as $label_loisir)
                 @php
-                    $percentage = 100 * $label_charge['amount'] / $label_charge['goal'];
+                    $percentage = 100 * $label_loisir['amount'] / $label_loisir['goal'];
                     $color_class = 'text-';
 
                     if ($percentage > 99) {
@@ -120,14 +120,14 @@
                 @endphp
 
                 <tr>
-                    <td class="{{ $color_class }}">{{ $label_charge['appellation'] }}</td>
+                    <td class="{{ $color_class }}">{{ $label_loisir['appellation'] }}</td>
 
                     <td class="{{ $color_class }}">
-                        {{ formatAmount($label_charge['goal'], 0) }}€
+                        {{ formatAmount($label_loisir['goal'], 0) }}€
                     </td>
 
                     <td class="{{ $color_class }}">
-                        {{ formatAmount($label_charge['amount']) }}€
+                        {{ formatAmount($label_loisir['amount']) }}€
                     </td>
 
                     <td class="{{ $color_class }}">
@@ -140,24 +140,38 @@
     </div>
 </div>
 
+<hr class="my-5"/>
+
 @php
     /** @var Transaction $related_expanses */
-    foreach ($expanses_charges as $related_expanses) {
-        /** @var Label $label_charge */
-        foreach ($related_expanses->labels as $label_charge) {
-            if (empty($values_exp_charges['values'][$label_charge->appellation])) {
-                $values_exp_charges['values'][$label_charge->appellation] = abs($related_expanses->amount);
-                $values_exp_charges['labels'][$label_charge->appellation] = $label_charge->appellation;
+    foreach ($expanses_loisirs as $related_expanses) {
+        /** @var Label $label_loisir */
+        foreach ($related_expanses->labels as $label_loisir) {
+            if (empty($values_exp_loisirs['values'][$label_loisir->appellation])) {
+                $values_exp_loisirs['values'][$label_loisir->appellation] = abs($related_expanses->amount);
+                $values_exp_loisirs['labels'][$label_loisir->appellation] = $label_loisir->appellation;
             } else {
-                $values_exp_charges['values'][$label_charge->appellation] += abs($related_expanses->amount);
+                $values_exp_loisirs['values'][$label_loisir->appellation] += abs($related_expanses->amount);
             }
         }
     }
 
-    if (!empty($values_exp_charges)) {
-        ksort($values_exp_charges['values']);
-        ksort($values_exp_charges['labels']);
-        $values_exp_charges['values'] = array_values($values_exp_charges['values']);
-        $values_exp_charges['labels'] = array_values($values_exp_charges['labels']);
+    if (!empty($values_exp_loisirs)) {
+        ksort($values_exp_loisirs['values']);
+        ksort($values_exp_loisirs['labels']);
+        $values_exp_loisirs['values'] = array_values($values_exp_loisirs['values']);
+        $values_exp_loisirs['labels'] = array_values($values_exp_loisirs['labels']);
     }
 @endphp
+
+@if (!empty($values_exp_loisirs))
+    <div class="col-5">
+        <h3 class="text-center">Loisirs - Dépenses par labels</h3>
+
+        <canvas
+            id="dashboard-exp-loisirs-chart"
+            class="mt-3"
+            data-values='@json($values_exp_loisirs)'
+        ></canvas>
+    </div>
+@endif

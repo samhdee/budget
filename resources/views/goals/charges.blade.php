@@ -1,7 +1,7 @@
 @php
     use App\Models\Category;
     use App\Models\Label;
-    use App\Models\Transaction;
+    use App\Models\Transaction;use Carbon\Carbon;
 @endphp
 
 <div class="row justify-content-between">
@@ -26,7 +26,7 @@
                 @endif
 
                 @php
-                    $total = abs($category->monthExpanses()->sum('amount'));
+                    $total = abs($category->monthExpanses($current_month)->sum('amount'));
                     $percentage = 100 * $total / $category->goal;
                     $color_class = 'text-';
 
@@ -140,6 +140,8 @@
     </div>
 </div>
 
+<hr class="my-5"/>
+
 @php
     /** @var Transaction $related_expanses */
     foreach ($expanses_charges as $related_expanses) {
@@ -161,3 +163,17 @@
         $values_exp_charges['labels'] = array_values($values_exp_charges['labels']);
     }
 @endphp
+
+<div class="row justify-content-between">
+    @if (!empty($values_exp_charges))
+        <div class="col-5">
+            <h3 class="text-center">Charges - Dépenses par labels</h3>
+
+            <canvas
+                id="dashboard-exp-charges-chart"
+                class="mt-3"
+                data-values='@json($values_exp_charges)'
+            ></canvas>
+        </div>
+    @endif
+</div>

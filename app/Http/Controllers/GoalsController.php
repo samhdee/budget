@@ -22,7 +22,7 @@ class GoalsController extends Controller
 
     public function filter(Request $request)
     {
-        return view('dashboard.lists', $this->getIndexData($request->input('filters')));
+        return view('goals.tabs', $this->getIndexData($request->input('filters')));
     }
 
     private function getIndexData(array $filters = [])
@@ -52,12 +52,12 @@ class GoalsController extends Controller
                 ],
                 false
             ),
-            'filter_date_start' => $date_start,
-            'filter_date_end' => $date_end,
-            'beneficiaries' => Beneficiary::getDropdownList(),
             'categories' => Category::getDropdownList(),
             'labels' => Label::getList(),
             'first_date' => Transaction::getFirstDate(),
+            'current_month' => !empty($filters['date_start'])
+                ? Carbon::createFromFormat('Y-m-d', $filters['date_start'] . '-01')
+                : Carbon::now()
         ];
     }
 }

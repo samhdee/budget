@@ -74,9 +74,10 @@ $(function () {
 
     // Reset tous les filtres
     $(document).on('click', '.all-filter-reset', () => {
-        $('.filters-wrapper select, .filters-wrapper input')
-            .val('')
-            .trigger('change');
+        $('.filters-wrapper select, .filters-wrapper input').each((i, el) => {
+            const value = $(el).data('default_value') ?? '';
+            $(el).val(value).trigger('change');
+        });
     });
 
     // Trie la liste

@@ -22,7 +22,7 @@ class GraphsController extends Controller
 
     public function filter(Request $request)
     {
-        return view('dashboard.lists', $this->getIndexData($request->input('filters')));
+        return view('graphs.graphs', $this->getIndexData($request->input('filters')));
     }
 
     private function getIndexData(array $filters = [])
@@ -34,12 +34,6 @@ class GraphsController extends Controller
         $date_end = !empty($filters['date_start'])
             ? Carbon::parse($date_start)->endOfMonth()->format('Y-m-d')
             : Carbon::now()->endOfMonth()->format('Y-m-d');
-
-        $previous_month = !empty($filters['date_start'])
-            ? Carbon::parse($date_start)->subMonth()
-            : Carbon::now()->subMonth();
-        $previous_month_start = $previous_month->clone()->startOfMonth()->format('Y-m-d');
-        $previous_month_end = $previous_month->clone()->endOfMonth()->format('Y-m-d');
 
         return [
             'expanses' => Transaction::getList(
@@ -58,18 +52,6 @@ class GraphsController extends Controller
                 ],
                 false
             ),
-            'previous_month_expanses' => Transaction::getList(
-                [
-                    'sign' => AmountSign::negative->value,
-                    'date_start' => $previous_month_start,
-                    'date_end' => $previous_month_end,
-                ],
-                false
-            ),
-            'active_recurrences' => TransacRecurringPattern::getList(),
-            'filter_date_start' => $date_start,
-            'filter_date_end' => $date_end,
-            'beneficiaries' => Beneficiary::getDropdownList(),
             'categories' => Category::getDropdownList(),
             'labels' => Label::getList(),
             'first_date' => Transaction::getFirstDate(),

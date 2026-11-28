@@ -6,11 +6,11 @@
 @extends('includes.layout')
 
 @section('title')
-    Dashboard
+    Comparaisons
 @endsection
 
 @section('vite_imports')
-    @vite(['resources/scss/dashboard.scss', 'resources/js/dashboard.js'])
+    @vite(['resources/js/comparisons.js'])
 @endsection
 
 @section('content')

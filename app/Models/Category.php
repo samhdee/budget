@@ -47,10 +47,11 @@ class Category extends Model
         return $this->hasMany(Transaction::class, 'category_id');
     }
 
-    public function monthExpanses(): HasMany
+    public function monthExpanses(\Carbon\Carbon $month): HasMany
     {
         return $this->hasMany(Transaction::class, 'category_id')
-            ->where('occurred_at', '>=', Carbon::now()->startOfMonth())
+            ->whereDate('occurred_at', '>=', $month->startOfMonth())
+            ->whereDate('occurred_at', '<=', $month->endOfMonth())
             ->where('amount', '<', 0);
     }
 

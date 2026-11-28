@@ -13,7 +13,7 @@
         data-target="#transac-list-wrapper"
     >
         <div class="form-floating">
-            <select id="transac-filter-type" name="sign" class="form-select">
+            <select id="transac-filter-type" name="sign" class="form-select" data-default_value="negative">
                 <option value="">Tout</option>
                 <option value="negative" selected>Débit</option>
                 <option value="positive">Crédit</option>
@@ -72,7 +72,7 @@
             </button>
         </div>
 
-        <div class="d-flex gap-1 form-floating">
+        <div class="form-floating">
             <input
                 type="month"
                 name="month"
@@ -80,6 +80,7 @@
                 min="{{ Carbon::parse($first_date->occurred_at)->startOfMonth()->format('Y-m') }}"
                 max="{{ Carbon::now()->format('Y-m') }}"
                 value="{{ Carbon::now()->format('Y-m') }}"
+                data-default_value="{{ Carbon::now()->format('Y-m') }}"
             />
 
             <label for="transac-filter-month">Mois</label>
