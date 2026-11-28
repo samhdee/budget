@@ -23,7 +23,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->prefix('goals')
         ->group(function () {
             Route::get('/', 'index')->name('goals_index');
-            Route::post('/filter', 'filter')->name('dashboard_filter');
+            Route::post('/filter', 'filter')->name('goals_filter');
         });
 
     // Désactive l’uri /
@@ -31,15 +31,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->prefix('graphs')
         ->group(function () {
             Route::get('/', 'index')->name('graphs_index');
-            Route::post('/filter', 'filter')->name('dashboard_filter');
+            Route::post('/filter', 'filter')->name('gaphs_filter');
         });
 
     // Désactive l’uri /
     Route::controller(ComparisonsController::class)
-        ->prefix('dashboard')
+        ->prefix('comparisons')
         ->group(function () {
             Route::get('/', 'index')->name('comparisons_index');
-            Route::post('/filter', 'filter')->name('dashboard_filter');
+            Route::post('/filter', 'filter')->name('comparisons_filter');
         });
 
     Route::controller(TransactionsController::class)

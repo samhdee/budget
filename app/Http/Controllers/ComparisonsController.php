@@ -14,8 +14,6 @@ use Illuminate\Http\Request;
 
 class ComparisonsController extends Controller
 {
-    protected const int EXP_PER_PAGE = 25;
-
     public function index()
     {
         return view('comparisons.index', $this->getIndexData());
@@ -23,22 +21,18 @@ class ComparisonsController extends Controller
 
     public function filter(Request $request)
     {
-        return view('dashboard.lists', $this->getIndexData($request->input('filters')));
+        return view('comparisons.comparisons', $this->getIndexData($request->input('filters')));
     }
 
     private function getIndexData(array $filters = [])
     {
-        $date_start = !empty($filters['date_start'])
-            ? $filters['date_start'] . '-01'
-            : Carbon::now()->startOfMonth()->format('Y-m-d');
+        $now = Carbon::now();
+        $date_start = $now->clone()->startOfMonth()->format('Y-m-d');
+        $date_end = $now->clone()->endOfMonth()->format('Y-m-d');
 
-        $date_end = !empty($filters['date_start'])
-            ? Carbon::parse($date_start)->endOfMonth()->format('Y-m-d')
-            : Carbon::now()->endOfMonth()->format('Y-m-d');
-
-        $previous_month = !empty($filters['date_start'])
-            ? Carbon::parse($date_start)->subMonth()
-            : Carbon::now()->subMonth();
+        $previous_month = !empty($filters['date_compare'])
+            ? Carbon::parse($filters['date_compare'])
+            : $now->clone()->subMonth();
         $previous_month_start = $previous_month->clone()->startOfMonth()->format('Y-m-d');
         $previous_month_end = $previous_month->clone()->endOfMonth()->format('Y-m-d');
 
@@ -46,14 +40,6 @@ class ComparisonsController extends Controller
             'expanses' => Transaction::getList(
                 [
                     'sign' => AmountSign::negative->value,
-                    'date_start' => $date_start,
-                    'date_end' => $date_end,
-                ],
-                false
-            ),
-            'revenus' => Transaction::getList(
-                [
-                    'sign' => AmountSign::positive->value,
                     'date_start' => $date_start,
                     'date_end' => $date_end,
                 ],
@@ -67,13 +53,10 @@ class ComparisonsController extends Controller
                 ],
                 false
             ),
-            'active_recurrences' => TransacRecurringPattern::getList(),
-            'filter_date_start' => $date_start,
-            'filter_date_end' => $date_end,
-            'beneficiaries' => Beneficiary::getDropdownList(),
             'categories' => Category::getDropdownList(),
             'labels' => Label::getList(),
             'first_date' => Transaction::getFirstDate(),
+            'date_compare' => !empty($filters['date_compare']) ? $filters['date_compare'] : $previous_month->format('Y-m'),
         ];
     }
 }

@@ -21,7 +21,7 @@
             $now = Carbon::now();
         @endphp
 
-        <div class="filters-wrapper d-flex gap-2">
+        <div class="d-flex gap-2">
             <div class="month-select form-floating">
                 <input
                     id="transac-date-select"
