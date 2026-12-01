@@ -46,6 +46,12 @@ return [
             'root' => storage_path('statements'),
             'throw' => true,
             'report' => true,
+        ],
+        'carrefour' => [
+            'driver' => 'local',
+            'root' => storage_path('carrefour'),
+            'throw' => true,
+            'report' => true,
         ]
     ],
 

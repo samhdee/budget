@@ -6,7 +6,7 @@
 @extends('includes.layout')
 
 @section('title')
-    Dashboard
+    Goals
 @endsection
 
 @section('vite_imports')
@@ -15,7 +15,7 @@
 
 @section('content')
     <div id="dashboard-wrapper">
-        <h1>Dashboard</h1>
+        <h1>Goals</h1>
 
         @php
             $now = Carbon::now();

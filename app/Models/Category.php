@@ -14,21 +14,25 @@ use Illuminate\Support\Carbon;
  * @property int $id
  * @property string $appellation
  * @property string|null $color
- * @property float|null $goal
  * @property string|null $description
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property string|null $deleted_at
+ * @property int|null $goal
+ * @property int|null $is_graphable
+ * @property-read Collection<int, \App\Models\Transaction> $transactions
+ * @property-read int|null $transactions_count
  * @method static Builder<static>|Category newModelQuery()
  * @method static Builder<static>|Category newQuery()
  * @method static Builder<static>|Category query()
  * @method static Builder<static>|Category whereAppellation($value)
  * @method static Builder<static>|Category whereColor($value)
- * @method static Builder<static>|Category whereGoal($value)
  * @method static Builder<static>|Category whereCreatedAt($value)
  * @method static Builder<static>|Category whereDeletedAt($value)
  * @method static Builder<static>|Category whereDescription($value)
+ * @method static Builder<static>|Category whereGoal($value)
  * @method static Builder<static>|Category whereId($value)
+ * @method static Builder<static>|Category whereIsGraphable($value)
  * @method static Builder<static>|Category whereUpdatedAt($value)
  * @mixin Eloquent
  */

@@ -5,7 +5,9 @@ use App\Http\Controllers\CategoriesController;
 use App\Http\Controllers\ComparisonsController;
 use App\Http\Controllers\GoalsController;
 use App\Http\Controllers\GraphsController;
-use App\Http\Controllers\ImportController;
+use App\Http\Controllers\GroceriesController;
+use App\Http\Controllers\ImportBankStatementController;
+use App\Http\Controllers\ImportCarrefourStatement;
 use App\Http\Controllers\LabelsController;
 use App\Http\Controllers\RecurrencesController;
 use App\Http\Controllers\TransactionsController;
@@ -15,7 +17,7 @@ Auth::routes(['register' => false]);
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/', function () {
-        return to_route('home');
+        return to_route('goals_index');
     });
 
     // Désactive l’uri /
@@ -52,6 +54,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::post('/bulk-delete', 'bulkDelete')->name('transac_bulk_delete');
             Route::post('/store', 'store')->name('transac_store');
             Route::get('/delete/{id}', 'delete')->name('transac_delete');
+        });
+
+    Route::controller(GroceriesController::class)
+        ->prefix('groceries')
+        ->group(function () {
+            Route::get('/', 'index')->name('groceries_index');
+            Route::post('/filter', 'filter')->name('groceries_filter');
+            Route::get('/get/{id}', 'get')->name('groceries_product_get');
+            Route::get('/category/get/{id}', 'getCategory')->name('groceries_category_get');
+            Route::post('/bulk-store', 'bulkStore')->name('groceries_bulk_store');
+            Route::post('/store', 'store')->name('groceries_store');
+            Route::post('/category/store', 'storeCategory')->name('groceries_category_store');
         });
 
     Route::controller(RecurrencesController::class)
@@ -103,10 +117,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::post('/delete', 'delete')->name('label_delete');
         });
 
-    Route::controller(ImportController::class)
+    Route::controller(ImportBankStatementController::class)
         ->prefix('import')
         ->group(function () {
             Route::get('/', 'index')->name('import_index');
             Route::post('/store', 'store')->name('import_store');
+        });
+
+    Route::controller(ImportCarrefourStatement::class)
+        ->prefix('import_carrefour')
+        ->group(function () {
+            Route::get('/', 'index')->name('import_carrefour_index');
+            Route::post('/store', 'store')->name('import_carrefour_store');
         });
 });

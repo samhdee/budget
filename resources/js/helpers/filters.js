@@ -76,8 +76,8 @@ $(function () {
     $(document).on('click', '.all-filter-reset', () => {
         $('.filters-wrapper select, .filters-wrapper input').each((i, el) => {
             const value = $(el).data('default_value') ?? '';
-            $(el).val(value).trigger('change');
         });
+        $('.filters-wrapper select, .filters-wrapper input').first().trigger('change');
     });
 
     // Trie la liste

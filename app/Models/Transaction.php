@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * @property int $id
- * @property string $occurred_at
+ * @property Carbon $occurred_at
  * @property numeric $amount
  * @property int|null $beneficiary_id
  * @property Carbon|null $created_at
@@ -27,22 +27,24 @@ use Illuminate\Support\Facades\DB;
  * @property string|null $file
  * @property string|null $notes
  * @property int|null $recurring_pattern_id
- * @property-read Beneficiary|null $beneficiary
- * @property-read Category|null $category
- * @property-read TransacRecurringPattern|null $recurringPattern
+ * @property-read \App\Models\Beneficiary|null $beneficiary
+ * @property-read \App\Models\Category|null $category
+ * @property-read Collection<int, \App\Models\Label> $labels
+ * @property-read int|null $labels_count
+ * @property-read \App\Models\TransacRecurringPattern|null $recurringPattern
  * @method static Builder<static>|Transaction newModelQuery()
  * @method static Builder<static>|Transaction newQuery()
  * @method static Builder<static>|Transaction query()
  * @method static Builder<static>|Transaction whereAmount($value)
  * @method static Builder<static>|Transaction whereBeneficiaryId($value)
  * @method static Builder<static>|Transaction whereCategoryId($value)
- * @method static Builder<static>|Transaction whereRecurringPatternId($value)
  * @method static Builder<static>|Transaction whereCreatedAt($value)
  * @method static Builder<static>|Transaction whereFile($value)
  * @method static Builder<static>|Transaction whereId($value)
  * @method static Builder<static>|Transaction whereLine($value)
  * @method static Builder<static>|Transaction whereNotes($value)
  * @method static Builder<static>|Transaction whereOccurredAt($value)
+ * @method static Builder<static>|Transaction whereRecurringPatternId($value)
  * @method static Builder<static>|Transaction whereType($value)
  * @method static Builder<static>|Transaction whereUpdatedAt($value)
  * @mixin Eloquent

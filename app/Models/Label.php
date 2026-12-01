@@ -18,16 +18,22 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $updated_at
  * @property string|null $deleted_at
  * @property string|null $color
- * @property float|null $goal
+ * @property int|null $goal
+ * @property-read Collection<int, \App\Models\Beneficiary> $beneficiaries
+ * @property-read int|null $beneficiaries_count
+ * @property-read Collection<int, \App\Models\Transaction> $monthExpanses
+ * @property-read int|null $month_expanses_count
+ * @property-read Collection<int, \App\Models\Transaction> $transactions
+ * @property-read int|null $transactions_count
  * @method static Builder<static>|Label newModelQuery()
  * @method static Builder<static>|Label newQuery()
  * @method static Builder<static>|Label query()
  * @method static Builder<static>|Label whereAppellation($value)
  * @method static Builder<static>|Label whereColor($value)
- * @method static Builder<static>|Label whereGoal($value)
  * @method static Builder<static>|Label whereCreatedAt($value)
  * @method static Builder<static>|Label whereDeletedAt($value)
  * @method static Builder<static>|Label whereDescription($value)
+ * @method static Builder<static>|Label whereGoal($value)
  * @method static Builder<static>|Label whereId($value)
  * @method static Builder<static>|Label whereUpdatedAt($value)
  * @mixin Eloquent

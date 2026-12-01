@@ -11,38 +11,34 @@ use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
- * @property string $label
- * @property string $expected_frequency
+ * @property string|null $label
  * @property int $beneficiary_id
  * @property int $active
  * @property string $frequency_unit
- * @property int|null $frequency_count
- * @property string $type
- * @property float $amount
+ * @property int $frequency_count
+ * @property string|null $type
+ * @property numeric $amount
  * @property Carbon|null $ends_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
- * @property Carbon|null $deleted_at
- * @property-read Beneficiary|null $beneficiary
+ * @property string|null $deleted_at
+ * @property-read \App\Models\Beneficiary|null $beneficiary
+ * @property-read \App\Models\Transaction|null $transactions
  * @method static Builder<static>|TransacRecurringPattern newModelQuery()
  * @method static Builder<static>|TransacRecurringPattern newQuery()
- * @method static Builder<static>|TransacRecurringPattern onlyTrashed()
  * @method static Builder<static>|TransacRecurringPattern query()
  * @method static Builder<static>|TransacRecurringPattern whereActive($value)
+ * @method static Builder<static>|TransacRecurringPattern whereAmount($value)
  * @method static Builder<static>|TransacRecurringPattern whereBeneficiaryId($value)
  * @method static Builder<static>|TransacRecurringPattern whereCreatedAt($value)
  * @method static Builder<static>|TransacRecurringPattern whereDeletedAt($value)
- * @method static Builder<static>|TransacRecurringPattern whereExpectedFrequency($value)
+ * @method static Builder<static>|TransacRecurringPattern whereEndsAt($value)
  * @method static Builder<static>|TransacRecurringPattern whereFrequencyCount($value)
  * @method static Builder<static>|TransacRecurringPattern whereFrequencyUnit($value)
- * @method static Builder<static>|TransacRecurringPattern whereType($value)
- * @method static Builder<static>|TransacRecurringPattern whereAmount($value)
  * @method static Builder<static>|TransacRecurringPattern whereId($value)
  * @method static Builder<static>|TransacRecurringPattern whereLabel($value)
- * @method static Builder<static>|TransacRecurringPattern whereEndsAt($value)
+ * @method static Builder<static>|TransacRecurringPattern whereType($value)
  * @method static Builder<static>|TransacRecurringPattern whereUpdatedAt($value)
- * @method static Builder<static>|TransacRecurringPattern withTrashed(bool $withTrashed = true)
- * @method static Builder<static>|TransacRecurringPattern withoutTrashed()
  * @mixin Eloquent
  */
 class TransacRecurringPattern extends Model

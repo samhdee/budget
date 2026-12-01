@@ -13,7 +13,7 @@ use Storage;
 use Throwable;
 use function parseDateMultiFormat;
 
-class ImportController extends Controller
+class ImportBankStatementController extends Controller
 {
     private const int COL_DATE = 0;
     private const int COL_AMOUNT = 1;
@@ -33,7 +33,7 @@ class ImportController extends Controller
      */
     public function index()
     {
-        return view('import.index');
+        return view('imports.bank_statement.index');
     }
 
     /**
@@ -48,8 +48,7 @@ class ImportController extends Controller
         ]);
 
         $request_file = $request->file('files');
-        $path = Storage::disk('statements')->putFileAs('/', $request_file, $request_file->getClientOriginalName());
-
+        Storage::disk('statements')->putFileAs('/', $request_file, $request_file->getClientOriginalName());
         $all_files = Storage::disk('statements')->files('/');
 
         // @TODO: Collecter les benefs créés pour permettre de les éditer ensuite

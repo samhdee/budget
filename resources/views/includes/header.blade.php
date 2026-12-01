@@ -41,6 +41,15 @@
                 </a>
             </li>
 
+            <li class="ms-1">
+                <a
+                    class="nav-link {{ str_starts_with(Route::currentRouteName(), 'groceries_') || str_starts_with(Route::currentRouteName(), 'groceries') ? 'active' : '' }}"
+                    href="{{ route('groceries_index') }}"
+                >
+                    Courses
+                </a>
+            </li>
+
             <li class="ms-1 nav-item dropdown">
                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                    aria-expanded="false">
@@ -48,7 +57,6 @@
                 </a>
 
                 <ul class="dropdown-menu">
-
                     <li>
                         <a
                             class="dropdown-item {{ str_starts_with (Route::currentRouteName(), 'recurrences_') ? 'active' : '' }}"
@@ -87,13 +95,31 @@
                 </ul>
             </li>
 
-            <li>
-                <a
-                    class="ms-1 nav-link {{ str_starts_with (Route::currentRouteName(), 'import_') ? 'active' : '' }}"
-                    href="{{ route('import_index') }}"
-                >
-                    Import
+            <li class="ms-1 nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                   aria-expanded="false">
+                    Imports
                 </a>
+
+                <ul class="dropdown-menu">
+                    <li>
+                        <a
+                            class="ms-1 nav-link {{ str_starts_with (Route::currentRouteName(), 'import_') ? 'active' : '' }}"
+                            href="{{ route('import_index') }}"
+                        >
+                            Import LCL
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            class="dropdown-item {{ str_starts_with (Route::currentRouteName(), 'import_carrefour_') ? 'active' : '' }}"
+                            href="{{ route('import_carrefour_index') }}"
+                        >
+                            Import Carrefour
+                        </a>
+                    </li>
+                </ul>
             </li>
         </ul>
     </div>
