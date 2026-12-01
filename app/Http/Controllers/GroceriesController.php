@@ -57,7 +57,7 @@ class GroceriesController extends Controller
         }
 
         // @TODO: Ajouter des règles de validation
-        return view('groceries.list', [
+        return view('groceries.tabs', [
             'groceries' => GroceryProduct::getList($filters, $request->input('sort')),
             'providers' => GroceryProvider::getDropdownList(),
             'categories' => GroceryCategory::getDropdownList(),

@@ -9,7 +9,7 @@
     id="groceries-filter-wrapper"
     class="filters-wrapper d-flex gap-3"
     data-url="{{ route('groceries_filter') }}"
-    data-target="#groceries-list-wrapper"
+    data-target="#groceries-tabs-wrapper"
 >
     <div class="form-floating">
         <select id="groc-filter-provider" name="provider_id" class="form-select">

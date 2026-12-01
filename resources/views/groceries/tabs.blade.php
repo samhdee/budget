@@ -30,7 +30,7 @@
     </li>
 </ul>
 
-<div id="recurrences-tab-content" class="tab-content">
+<div id="groceries-tab-content" class="tab-content">
     <div
         id="graphs-tab-pane"
         class="tab-pane fade container show active"
@@ -50,8 +50,6 @@
         aria-labelledby="list-tab"
         tabindex="0"
     >
-        @include('groceries.filters')
-
         <div id="groceries-list-wrapper" class="mt-5 list-wrapper">
             @include('groceries.list')
         </div>

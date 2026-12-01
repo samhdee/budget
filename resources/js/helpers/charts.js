@@ -35,17 +35,35 @@ export function get_bar_chart(element_id) {
     });
 }
 
-export function get_pie_chart(element_id) {
-    const canvas_exp_by_label = document.getElementById(element_id);
-    const exp_by_label_dataset = JSON.parse(canvas_exp_by_label.dataset.values);
+/**
+ * @param element_id
+ * @param display_legend
+ */
+export function get_pie_chart(element_id, display_legend = true) {
+    const canvas = document.getElementById(element_id);
+    const canvas_dataset = JSON.parse(canvas.dataset.values);
 
-    new Chart(canvas_exp_by_label, {
+    new Chart(canvas, {
         type: 'pie',
+        options: {
+            plugins: {
+                legend: {
+                    display: display_legend
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function (context) {
+                            return ` ${context.formattedValue}${canvas.dataset.unit}`;
+                        }
+                    }
+                }
+            },
+        },
         data: {
-            labels: exp_by_label_dataset.labels,
+            labels: canvas_dataset.labels,
             datasets: [{
-                label: canvas_exp_by_label.dataset.title,
-                data: exp_by_label_dataset.values,
+                label: canvas.dataset.title,
+                data: canvas_dataset.values,
                 backgroundColor: [
                     '#36a2eb',
                     '#ff61a3',

@@ -19,6 +19,8 @@
 /storage/pail
 /storage/statements/*.csv
 /storage/statements/parsed/*.csv
+/storage/carrefour/*.html
+/storage/carrefour/parsed/*.html
 /vendor
 Homestead.json
 Homestead.yaml

@@ -13,6 +13,7 @@ export default defineConfig({
                 'resources/js/comparisons.js',
                 'resources/js/goals.js',
                 'resources/js/graphs.js',
+                'resources/js/groceries.js',
                 'resources/js/helpers/filters.js',
                 'resources/js/helpers/forms.js',
                 'resources/js/recurrences.js',
