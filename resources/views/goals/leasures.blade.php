@@ -67,6 +67,7 @@
                 && !empty($item->category)
                 && str_starts_with($item->category->appellation, 'Loisirs');
         })->values();
+        $labels_loisirs = [];
 
         /** @var Transaction $related_expanses */
         foreach ($expanses_loisirs as $related_expanses) {
