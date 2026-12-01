@@ -124,6 +124,7 @@
                 id="graphs-exp-by-categ-chart"
                 class="mt-3"
                 data-values='@json($values_exp_by_categ)'
+                data-unit="€"
             ></canvas>
         </div>
     @endif
@@ -136,6 +137,7 @@
                 id="graphs-exp-by-label-chart"
                 class="mt-3"
                 data-values='@json($values_exp_by_label)'
+                data-unit="€"
             ></canvas>
         </div>
     @endif

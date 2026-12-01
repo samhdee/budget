@@ -8,6 +8,7 @@ use App\Http\Controllers\GraphsController;
 use App\Http\Controllers\GroceriesController;
 use App\Http\Controllers\ImportBankStatementController;
 use App\Http\Controllers\ImportCarrefourStatement;
+use App\Http\Controllers\ImportPicardStatement;
 use App\Http\Controllers\LabelsController;
 use App\Http\Controllers\RecurrencesController;
 use App\Http\Controllers\TransactionsController;
@@ -129,5 +130,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->group(function () {
             Route::get('/', 'index')->name('import_carrefour_index');
             Route::post('/store', 'store')->name('import_carrefour_store');
+        });
+
+    Route::controller(ImportPicardStatement::class)
+        ->prefix('import_picard')
+        ->group(function () {
+            Route::get('/', 'index')->name('import_picard_index');
+            Route::post('/store', 'store')->name('import_picard_store');
         });
 });

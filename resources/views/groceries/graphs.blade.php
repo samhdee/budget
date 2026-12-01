@@ -20,33 +20,35 @@
 
         if ($provider_groc_by_categ->isNotEmpty()) {
             foreach ($provider_groc_by_categ as $name_categ =>  $groc_categ) {
-                $groc_by_provider[$provider->id]['labels'][$name_categ] = $name_categ;
+                $groc_by_provider[$provider->name]['labels'][$name_categ] = $name_categ;
 
                 foreach ($groc_categ as $product_categ) {
-                    if (empty($groc_by_provider[$provider->id]['values'][$name_categ])) {
-                        $groc_by_provider[$provider->id]['values'][$name_categ] = 0;
+                    if (empty($groc_by_provider[$provider->name]['values'][$name_categ])) {
+                        $groc_by_provider[$provider->name]['values'][$name_categ] = 0;
                     }
 
-                    $groc_by_provider[$provider->id]['values'][$name_categ] += $product_categ->items_sum_price;
+                    $groc_by_provider[$provider->name]['values'][$name_categ] += $product_categ->items_sum_price;
                 }
             }
 
-            $groc_by_provider[$provider->id]['labels'] = array_values($groc_by_provider[$provider->id]['labels']);
-            $groc_by_provider[$provider->id]['values'] = array_values($groc_by_provider[$provider->id]['values']);
+            $groc_by_provider[$provider->name]['labels'] = array_values($groc_by_provider[$provider->name]['labels']);
+            $groc_by_provider[$provider->name]['values'] = array_values($groc_by_provider[$provider->name]['values']);
         }
     }
 @endphp
 
 <div id="groceries-provider-wrapper" class="row justify-content-between">
     @if (!empty($groc_by_provider))
-        @foreach($groc_by_provider as $groc_prov)
+        @foreach($groc_by_provider as $provider_name => $groc_prov)
             <div class="col-5">
+                <h2 class="text-center">{{ $provider_name }}</h2>
+
                 <canvas
-                    id="groceries-provider-{{ $provider->name }}-chart"
+                    id="groceries-provider-{{ $provider_name }}-chart"
                     class="groceries-provider-chart"
                     data-values='@json($groc_prov)'
                     data-unit="€"
-                    data-title="Dépenses vs. Revenus"
+                    data-title=""
                 ></canvas>
             </div>
         @endforeach

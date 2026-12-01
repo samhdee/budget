@@ -119,6 +119,15 @@
                             Import Carrefour
                         </a>
                     </li>
+
+                    <li>
+                        <a
+                            class="dropdown-item {{ str_starts_with (Route::currentRouteName(), 'import_picard_') ? 'active' : '' }}"
+                            href="{{ route('import_picard_index') }}"
+                        >
+                            Import Picard
+                        </a>
+                    </li>
                 </ul>
             </li>
         </ul>

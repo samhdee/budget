@@ -18,7 +18,6 @@
                     type="file"
                     class="form-control"
                     accept="text/html"
-                    multiple
                     required
                 />
             </div>

@@ -63,7 +63,6 @@ class ImportCarrefourStatement extends Controller
                 )->first()
                 ->text();
 
-            $raw_ordered_at = str_replace('Sur Carrefour.fr le ', '', $raw_ordered_at);
             $ordered_at = parseDateMultiFormat(str_replace('Sur Carrefour.fr le ', '', $raw_ordered_at))
                 ->format('Y-m-d');
 

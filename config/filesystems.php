@@ -52,7 +52,13 @@ return [
             'root' => storage_path('carrefour'),
             'throw' => true,
             'report' => true,
-        ]
+        ],
+        'picard' => [
+            'driver' => 'local',
+            'root' => storage_path('picard'),
+            'throw' => true,
+            'report' => true,
+        ],
     ],
 
     /*
