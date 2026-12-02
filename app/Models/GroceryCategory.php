@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property int $grocery_provider_id
- * @property string $pretty_name
+ * @property string|null $pretty_name
  * @property-read \App\Models\GroceryProvider|null $provider
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryCategory newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryCategory newQuery()

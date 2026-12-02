@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property int $id
- * @property string|null $name
  * @property float $price
  * @property string|null $description
  * @property \Illuminate\Support\Carbon|null $created_at
@@ -24,7 +23,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceriesItem whereGroceryOrderId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceriesItem whereGroceryProductId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceriesItem whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceriesItem whereName($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceriesItem wherePrice($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceriesItem whereUpdatedAt($value)
  * @mixin \Eloquent

@@ -34,7 +34,11 @@
 
             <li class="ms-1">
                 <a
-                    class="nav-link {{ str_starts_with(Route::currentRouteName(), 'transac_') || str_starts_with(Route::currentRouteName(), 'transactions') ? 'active' : '' }}"
+                    class="nav-link {{
+                        str_starts_with(Route::currentRouteName(), 'transac_')
+                        || str_starts_with(Route::currentRouteName(), 'transactions')
+                            ? 'active' : ''
+                    }}"
                     href="{{ route('transac_index') }}"
                 >
                     Transactions
@@ -43,10 +47,27 @@
 
             <li class="ms-1">
                 <a
-                    class="nav-link {{ str_starts_with(Route::currentRouteName(), 'groceries_') || str_starts_with(Route::currentRouteName(), 'groceries') ? 'active' : '' }}"
+                    class="nav-link {{
+                        str_starts_with(Route::currentRouteName(), 'groceries_')
+                        || str_starts_with(Route::currentRouteName(), 'groceries')
+                            ? 'active' : ''
+                    }}"
                     href="{{ route('groceries_index') }}"
                 >
                     Courses
+                </a>
+            </li>
+
+            <li class="ms-1">
+                <a
+                    class="nav-link {{
+                        str_starts_with(Route::currentRouteName(), 'outings_')
+                        || str_starts_with(Route::currentRouteName(), 'outings')
+                            ? 'active' : ''
+                    }}"
+                    href="{{ route('outings_index') }}"
+                >
+                    Sorties
                 </a>
             </li>
 

@@ -20,23 +20,24 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $pretty_name
  * @property int|null $grocery_product_id
  * @property int|null $grocery_brand_id
+ * @property-read \App\Models\GroceryBrand|null $brand
  * @property-read \App\Models\GroceryCategory|null $category
  * @property-read Collection<int, \App\Models\GroceriesItem> $items
  * @property-read int|null $items_count
  * @property-read \App\Models\GroceryProvider|null $provider
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryProduct newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryProduct newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryProduct query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryProduct whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryProduct whereDescription($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryProduct whereGroceryBrandId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryProduct whereGroceryCategoryId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryProduct whereGroceryProductId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryProduct whereGroceryProviderId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryProduct whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryProduct whereName($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryProduct wherePrettyName($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryProduct whereUpdatedAt($value)
+ * @method static Builder<static>|GroceryProduct newModelQuery()
+ * @method static Builder<static>|GroceryProduct newQuery()
+ * @method static Builder<static>|GroceryProduct query()
+ * @method static Builder<static>|GroceryProduct whereCreatedAt($value)
+ * @method static Builder<static>|GroceryProduct whereDescription($value)
+ * @method static Builder<static>|GroceryProduct whereGroceryBrandId($value)
+ * @method static Builder<static>|GroceryProduct whereGroceryCategoryId($value)
+ * @method static Builder<static>|GroceryProduct whereGroceryProductId($value)
+ * @method static Builder<static>|GroceryProduct whereGroceryProviderId($value)
+ * @method static Builder<static>|GroceryProduct whereId($value)
+ * @method static Builder<static>|GroceryProduct whereName($value)
+ * @method static Builder<static>|GroceryProduct wherePrettyName($value)
+ * @method static Builder<static>|GroceryProduct whereUpdatedAt($value)
  * @mixin \Eloquent
  */
 class GroceryProduct extends Model

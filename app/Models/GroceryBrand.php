@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $pretty_name
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property int $grocery_provider_id
  * @property-read Collection<int, \App\Models\GroceryProduct> $products
  * @property-read int|null $products_count
  * @property-read \App\Models\GroceryProvider|null $provider
@@ -22,6 +23,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryBrand newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryBrand query()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryBrand whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryBrand whereGroceryProviderId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryBrand whereId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryBrand whereName($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GroceryBrand wherePrettyName($value)

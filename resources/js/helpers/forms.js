@@ -26,6 +26,15 @@ export const formSerializeObject = function (form_selector) {
         }
     }
 
+    // Récupère l'onglet actif
+    let active_tab = null;
+
+    if ($('.tab-content').length > 0) {
+        active_tab = $('.tab-content .tab-pane.active').prop('id');
+    }
+
+    results['__active_tab'] = active_tab;
+
     return results;
 }
 
@@ -73,6 +82,7 @@ $(function () {
 
             if ($(form).find('.select2').length > 0) {
                 $(form).find('.select2').select2({dropdownParent: '#' + $(e.currentTarget).prop('id')});
+                $(form).find('.select2 option:selected').prop('selected', '');
                 $(form).find('.select2').trigger('change.select2');
             }
         } else if (typeof $(open_button).data('url') !== 'undefined') {
