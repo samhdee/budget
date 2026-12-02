@@ -47,7 +47,7 @@
                             step=".01"
                            required
                         />
-                        <label for="transac-amount">Montant</label>
+                        <label for="transac-amount">Montant *</label>
                     </div>
 
                     <div class="mt-3 position-relative">

@@ -4,6 +4,7 @@ use App\Http\Controllers\BeneficiariesController;
 use App\Http\Controllers\CategoriesController;
 use App\Http\Controllers\ComparisonsController;
 use App\Http\Controllers\GoalsController;
+use App\Http\Controllers\OutingsController;
 use App\Http\Controllers\GraphsController;
 use App\Http\Controllers\GroceriesController;
 use App\Http\Controllers\ImportBankStatementController;
@@ -116,6 +117,19 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('/get/{id}', 'get')->name('label_get');
             Route::post('/store', 'store')->name('label_store');
             Route::post('/delete', 'delete')->name('label_delete');
+        });
+
+    Route::controller(OutingsController::class)
+        ->prefix('outings')
+        ->group(function () {
+            Route::get('/', 'index')->name('outings_index');
+            Route::get('/filter', 'get')->name('outings_filter');
+            Route::get('/get/{id}', 'get')->name('outings_get');
+            Route::post('/store', 'store')->name('outings_store');
+            Route::post('/delete', 'delete')->name('outings_delete');
+            Route::post('/item/get', 'getItem')->name('outings_item_get');
+            Route::post('/item/store', 'storeItem')->name('outings_item_store');
+            Route::post('/item/delete', 'deleteItem')->name('outings_item_delete');
         });
 
     Route::controller(ImportBankStatementController::class)

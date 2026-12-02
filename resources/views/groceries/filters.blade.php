@@ -93,6 +93,7 @@
             max="{{ Carbon::now()->format('Y-m') }}"
             value="{{ Carbon::now()->format('Y-m') }}"
             data-default_value="{{ Carbon::now()->format('Y-m') }}"
+            autocomplete="off"
         />
 
         <label for="groc-filter-month">Mois</label>

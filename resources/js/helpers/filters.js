@@ -21,14 +21,21 @@ export const getFilteredList = (page = null, sort = {}) => {
 
     let url = $(wrapper).data('url');
 
-    // @FIXME: Récupérer la page active
+    // Récupère la page active
     if (page) {
         url += `?page=${page}`;
     }
 
+    // Récupère l'onglet actif
+    let active_tab = null;
+
+    if ($('.tab-content').length > 0) {
+        active_tab = $('.tab-content .tab-pane.active').prop('id');
+    }
+
     $.post(
         url,
-        {filters, sort},
+        {filters, sort, active_tab},
         response => {
             $(list_wrapper).html(response);
         }

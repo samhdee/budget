@@ -64,6 +64,8 @@ class Transaction extends Model
         'line',
         'file',
         'recurring_pattern_id',
+        'name',
+        'description',
     ];
 
     /**
