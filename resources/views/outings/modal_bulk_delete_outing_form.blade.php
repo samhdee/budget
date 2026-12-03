@@ -17,7 +17,12 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
-            <form id="outings-bulk-delete-form" method="POST" action="{{ route('outings_bulk_delete') }}">
+            <form
+                id="outings-bulk-delete-form"
+                method="POST"
+                action="{{ route('outings_bulk_delete') }}"
+                data-list="#outings-handle-wrapper"
+            >
                 <div class="modal-body">
                     <div class="d-none alert alert-danger"></div>
 
