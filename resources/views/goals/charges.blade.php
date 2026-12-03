@@ -175,6 +175,7 @@
                 id="dashboard-exp-charges-chart"
                 class="mt-3"
                 data-values='@json($values_exp_charges)'
+                data-unit="€"
             ></canvas>
         </div>
     @endif

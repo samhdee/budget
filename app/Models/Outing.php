@@ -49,6 +49,7 @@ class Outing extends Model
     {
         $query = self::query()
             ->select(['id', 'amount', 'name'])
+            ->orderBy('name')
             ->get();
 
         return $query;

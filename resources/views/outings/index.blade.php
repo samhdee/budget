@@ -12,12 +12,12 @@
     <div id="outings-container">
         <h1>Sorties</h1>
 
-        @include('outings.filters')
-
-        <div id="goings_out-tabs-wrapper">
+        <div id="outings-tabs-wrapper">
             @include('outings.tabs')
         </div>
 
-        @include('outings.modal_form')
+        @include('outings.modal_outing_form')
+        @include('outings.modal_bulk_delete_outing_form')
+        @include('outings.modal_bulk_outing_form')
     </div>
 @endsection

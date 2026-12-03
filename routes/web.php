@@ -123,13 +123,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->prefix('outings')
         ->group(function () {
             Route::get('/', 'index')->name('outings_index');
-            Route::get('/filter', 'get')->name('outings_filter');
+            Route::post('/filter', 'filter')->name('outings_filter');
             Route::get('/get/{id}', 'get')->name('outings_get');
-            Route::post('/store', 'store')->name('outings_store');
-            Route::post('/delete', 'delete')->name('outings_delete');
-            Route::post('/item/get', 'getItem')->name('outings_item_get');
+            Route::post('/store', 'storeOuting')->name('outings_store');
+            Route::get('/delete/{id}', 'deleteOuting')->name('outings_delete');
+            Route::post('/bulk-store', 'bulkStoreOutings')->name('outings_bulk_store');
+            Route::post('/bulk-delete', 'bulkDeleteOutings')->name('outings_bulk_delete');
+            Route::get('/item/get', 'getItem')->name('outings_item_get');
             Route::post('/item/store', 'storeItem')->name('outings_item_store');
-            Route::post('/item/delete', 'deleteItem')->name('outings_item_delete');
+            Route::get('/item/delete/{id}', 'deleteItem')->name('outings_item_delete');
         });
 
     Route::controller(ImportBankStatementController::class)

@@ -16,6 +16,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Throwable;
 
 class OutingsController extends Controller
 {
@@ -34,10 +35,10 @@ class OutingsController extends Controller
             'labels' => Label::getDropdownList(),
             'first_date' => OutingItem::getFirstDate(),
             'total_amount' => OutingItem::getTotalAmount(),
-            'sort_dir_item_name' => SortDirection::asc,
+            'sort_dir_items_name' => SortDirection::asc,
             'sort_dir_items_amount' => SortDirection::desc,
             'sort_dir_outings_amount' => SortDirection::desc,
-            'sort_dir_going_out_name' => SortDirection::asc,
+            'sort_dir_outings_name' => SortDirection::asc,
         ]);
     }
 
@@ -45,15 +46,26 @@ class OutingsController extends Controller
     {
         // @TODO: Ajouter des règles de validation
         return view('outings.tabs', [
-            'outings' => Outing::getList(),
-            'outings_items' => OutingItem::getList(),
+            'outings' => Outing::getList($request->input('filters')),
+            'outings_items' => OutingItem::getList($request->input('filters')),
             'labels' => Label::getDropdownList(),
             'first_date' => OutingItem::getFirstDate(),
             'total_amount' => OutingItem::getTotalAmount(),
-            'sort_dir_item_name' => $this->getSortDir($request, SortDirection::asc),
-            'sort_dir_amount' => $this->getSortDir($request, SortDirection::desc),
-            'sort_dir_outing_name' => $this->getSortDir($request, SortDirection::asc),
+            'sort_dir_items_name' => $this->getSortDir($request, SortDirection::asc),
+            'sort_dir_items_amount' => SortDirection::desc,
+            'sort_dir_outings_name' => $this->getSortDir($request, SortDirection::asc),
+            'sort_dir_outings_amount' => $this->getSortDir($request, SortDirection::desc),
         ]);
+    }
+
+    public function getItem(int $id)
+    {
+        return response()->json(['item' => OutingItem::getOne($id)]);
+    }
+
+    public function storeItem(Request $request)
+    {
+
     }
 
     public function get(int $id)
@@ -66,8 +78,9 @@ class OutingsController extends Controller
      *
      * @param Request $request
      * @return JsonResponse
+     * @throws Throwable
      */
-    public function store(Request $request): JsonResponse
+    public function storeOuting(Request $request): JsonResponse
     {
         $data = $request->validate([
             'id' => ['nullable', 'integer', 'exists:' . Outing::class],
@@ -110,38 +123,115 @@ class OutingsController extends Controller
             $outing_id = $outing->id;
         }
 
-        return response()->json(['updated' => $outing_id]);
+        return response()->json([
+            'updated' => $outing_id,
+            'view' => view('outings.handle', [
+                'outings' => Outing::getList($request->input('filters')),
+                'sort_dir_outings_name' => $this->getSortDir($request, SortDirection::asc),
+                'sort_dir_outings_amount' => $this->getSortDir($request, SortDirection::desc),
+            ])->render(),
+        ]);
     }
 
-    public function getItem(int $id)
-    {
-        return response()->json(['item' => OutingItem::getOne($id)]);
-    }
-
-    public function storeItem(Request $request)
-    {
-
-    }
-
-    public function delete(int $transac_id)
+    /**
+     * @throws Throwable
+     */
+    public function deleteOuting(int $outing_id)
     {
         \validator(\request()->route()->parameters(), [
-            'id' => ['required', 'integer', 'exists:' . Transaction::class],
+            'id' => ['required', 'integer', 'exists:' . Outing::class],
         ])->validate();
 
-        return response()->json(['deleted' => Transaction::where('id', $transac_id)->delete()]);
+        return response()->json([
+            'deleted' => Outing::where('id', $outing_id)->delete(),
+            'view' => view('outings.handle', [
+                'outings' => Outing::getList(),
+                'sort_dir_outings_name' => SortDirection::asc,
+                'sort_dir_outings_amount' => SortDirection::desc,
+            ])->render(),
+        ]);
     }
 
-    public function bulkDelete(Request $request)
+    /**
+     * bulkStore
+     *
+     * @param Request $request
+     * @return JsonResponse
+     * @throws Throwable
+     */
+    public function bulkStoreOutings(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'item_ids.*' => Rule::forEach(function ($value, string $attribute) {
+                return [
+                    Rule::exists(Outing::class, 'id'),
+                ];
+            }),
+            'amount' => ['nullable', 'decimal:2'],
+            'labels.*' => Rule::forEach(function () {
+                return [
+                    Rule::exists(Label::class, 'id'),
+                ];
+            }),
+            'labels' => ['nullable', 'exists:' . Label::class . ',id'],
+        ]);
+
+        $nb_updated = 0;
+
+        if (!empty($data['amount'])) {
+            $update_data['amount'] = $data['amount'];
+        }
+
+        if (!empty($update_data)) {
+            $nb_updated = Outing::whereIn('id', $data['item_ids'])
+                ->update($update_data);
+        }
+
+        if (!empty($data['labels'])) {
+            $outings = Outing::findMany($data['item_ids']);
+            $nb_updated = $outings->count();
+
+            $outings->each(function ($outing) use ($data) {
+                $outing->labels()->detach($data['labels']);
+                $outing->labels()->attach($data['labels']);
+                $outing->save();
+            });
+        }
+
+        if (empty($nb_updated)) {
+            return response()->json(['message' => 'Rien à mettre à jour'], 426);
+        }
+
+        return response()->json([
+            'updated' => $nb_updated,
+            'view' => view('outings.handle', [
+                'outings' => Outing::getList(),
+                'sort_dir_outings_name' => SortDirection::asc,
+                'sort_dir_outings_amount' => SortDirection::desc,
+            ])->render(),
+        ]);
+    }
+
+    /**
+     * @throws Throwable
+     */
+    public function bulkDeleteOutings(Request $request)
     {
         $data = $request->validate([
             'item_ids.*' => Rule::forEach(function () {
                 return [
-                    Rule::exists(Transaction::class, 'id'),
+                    Rule::exists(Outing::class, 'id'),
                 ];
             }),
         ]);
 
-        return response()->json(['deleted' => Transaction::whereIn('id', $data['item_ids'])->delete()]);
+        return response()->json([
+            'deleted' => Outing::whereIn('id', $data['item_ids'])->delete(),
+            'view' => view('outings.handle', [
+                'outings' => Outing::getList(),
+                'sort_dir_outings_name' => SortDirection::asc,
+                'sort_dir_outings_amount' => SortDirection::desc,
+            ])->render()
+        ]);
     }
 }

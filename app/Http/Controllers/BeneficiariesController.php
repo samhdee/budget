@@ -98,6 +98,7 @@ class BeneficiariesController extends Controller
             ]);
 
             if (!empty($data['labels'])) {
+                $benef->labels()->detach($data['labels']);
                 $benef->labels()->attach($data['labels']);
             }
 
@@ -151,6 +152,7 @@ class BeneficiariesController extends Controller
             $benefs = Beneficiary::find($data['item_ids']);
 
             $benefs->each(function (Beneficiary $beneficiary) use ($data) {
+                $beneficiary->labels()->detach($data['labels']);
                 $beneficiary->labels()->attach($data['labels']);
             });
         }

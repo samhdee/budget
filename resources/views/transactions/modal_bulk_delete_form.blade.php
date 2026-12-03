@@ -6,7 +6,7 @@
 
 <div
     id="modal-transac-bulk-delete-form"
-    class="modal fade modal-bulk-form"
+    class="modal fade modal-bulk-form modal-bulk-delete"
     aria-labelledby="transac-bulk-delete-form-title"
     aria-hidden="true"
 >
@@ -22,7 +22,7 @@
                     <div class="d-none alert alert-danger"></div>
 
                     <div>
-                        Supprimer <span id="transac-bulk-delete-nb"></span> transaction(s) ?
+                        Supprimer <span class="bulk-delete-nb"></span> transaction(s) ?
                     </div>
                 </div>
 

@@ -148,6 +148,11 @@ $(function () {
         }
     });
 
+    $(document).on('show.bs.modal', '.modal-bulk-delete', e => {
+        const modal = $(e.relatedTarget).data('bs-target');
+        $(modal).find('.bulk-delete-nb').text($('.bulk-select:checked').length);
+    })
+
     // Soumet les formulaires en modale
     $(document).on('click', '.modal-form *[type="submit"], .modal-bulk-form *[type="submit"]', e => {
         e.preventDefault();
@@ -167,7 +172,7 @@ $(function () {
                 if (typeof response.view !== 'undefined') {
                     if (typeof $(form).data('list') !== 'undefined') {
                         $($(form).data('list')).html(response.view);
-                    } else if (typeof response.view !== 'undefined') {
+                    } else {
                         $('.list-wrapper').html(response.view);
                     }
                 } else {
