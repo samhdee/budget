@@ -29,8 +29,8 @@ export const getFilteredList = (page = null, sort = {}) => {
     // Récupère l'onglet actif
     let active_tab = null;
 
-    if ($('.tab-content').length > 0) {
-        active_tab = $('.tab-content .tab-pane.active').prop('id');
+    if ($('.nav-tabs').length > 0) {
+        active_tab = $('.nav-tabs .nav-link.active').prop('id');
     }
 
     $.post(

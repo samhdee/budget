@@ -68,7 +68,7 @@ class CategoriesController extends Controller
 
         return response()->json([
             'updated' => true,
-            'view' => view('categories.list', ['categories' => Category::getList()])->render()
+            'view' => view('categories.list', ['categories' => Category::getList()])->render(),
         ]);
     }
 

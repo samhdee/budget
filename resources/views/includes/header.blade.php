@@ -125,7 +125,7 @@
                 <ul class="dropdown-menu">
                     <li>
                         <a
-                            class="ms-1 nav-link {{ str_starts_with (Route::currentRouteName(), 'import_') ? 'active' : '' }}"
+                            class="dropdown-item {{ str_starts_with (Route::currentRouteName(), 'import_') ? 'active' : '' }}"
                             href="{{ route('import_index') }}"
                         >
                             Import LCL

@@ -173,6 +173,7 @@
             id="dashboard-exp-loisirs-chart"
             class="mt-3"
             data-values='@json($values_exp_loisirs)'
+            data-unit="€"
         ></canvas>
     </div>
 @endif

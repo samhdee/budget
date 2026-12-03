@@ -12,7 +12,13 @@
 >
     <div class="modal-dialog">
         <div class="modal-content">
-            <form id="outing-edit-form" class="mt-4" method="POST" action="{{ route('outings_store') }}">
+            <form
+                id="outing-edit-form"
+                class="mt-4"
+                method="POST"
+                action="{{ route('outings_store') }}"
+                data-list="#outings-handle-wrapper"
+            >
                 <div class="modal-header">
                     <h3 class="modal-title fs-4" id="outing-form-label"></h3>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
