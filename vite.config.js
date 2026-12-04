@@ -6,6 +6,7 @@ export default defineConfig({
         laravel({
             input: [
                 'resources/scss/app.scss',
+                'resources/scss/outings.scss',
                 'resources/scss/recurrences.scss',
                 'resources/js/app.js',
                 'resources/js/beneficiaries.js',

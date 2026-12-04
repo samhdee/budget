@@ -20,7 +20,7 @@
                     <input type="hidden" id="transac-id" name="id"/>
 
                     <div class="form-floating form-field">
-                        <input id="transac-occurred-at" type="date" name="occurred_at" class="form-control" required/>
+                        <input id="transac-occurred-at" type="date" name="occurred_at" class="form-control" required />
                         <label for="transac-occurred-at">Date</label>
                     </div>
 

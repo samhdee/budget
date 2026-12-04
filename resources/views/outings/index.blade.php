@@ -5,7 +5,7 @@
 @endsection
 
 @section('vite_imports')
-    @vite(['resources/js/outings.js'])
+    @vite(['resources/scss/outings.scss', 'resources/js/outings.js'])
 @endsection
 
 @section('content')
@@ -16,6 +16,7 @@
             @include('outings.tabs')
         </div>
 
+        @include('outings.modal_outing_item_form')
         @include('outings.modal_outing_form')
         @include('outings.modal_bulk_delete_outing_form')
         @include('outings.modal_bulk_outing_form')

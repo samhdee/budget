@@ -301,4 +301,18 @@ class Transaction extends Model
             ->orderByDesc('occurred_at')
             ->get();
     }
+
+    public static function getSearchList($filters): Collection
+    {
+        $query = self::query()
+            ->select(['id', 'occurred_at', 'amount', 'beneficiary_id'])
+            ->with([
+                'beneficiary:id,raw_name,pretty_name'
+            ]);
+
+        $query = self::applyFilters($filters, $query);
+
+        return $query->orderByDesc('occurred_at')
+            ->get();
+    }
 }

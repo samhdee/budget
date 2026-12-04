@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**
  * @property int $id
@@ -34,14 +35,24 @@ class OutingItem extends Model
 {
     protected $table = 'outings_items';
 
-    public function going_out(): BelongsTo
+    public function outings(): BelongsToMany
     {
-        return $this->belongsTo(Outing::class, 'outing_id', 'id');
+        return $this->belongsToMany(
+            Outing::class,
+            'outings_items_outings',
+            'outing_item_id',
+            'outing_id'
+        );
     }
 
-    public function transaction (): BelongsTo
+    public function transactions (): BelongsToMany
     {
-        return $this->belongsTo(Transaction::class, 'transaction_id', 'id');
+        return $this->belongsToMany(
+            Transaction::class,
+            'outings_items_transactions',
+            'outing_item_id',
+            'transaction_id'
+        );
     }
 
     public static function getList($filters = []): Collection
@@ -69,7 +80,7 @@ class OutingItem extends Model
     {
         $query = self::query()
             ->select('id')
-            ->withSum('going_out', 'amount');
+            ->withSum('outings', 'amount');
 
         if (!empty($filters)) {
             $query = self::applyFilters($query, $filters);

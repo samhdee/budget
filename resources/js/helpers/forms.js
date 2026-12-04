@@ -151,7 +151,7 @@ $(function () {
     $(document).on('show.bs.modal', '.modal-bulk-delete', e => {
         const modal = $(e.relatedTarget).data('bs-target');
         $(modal).find('.bulk-delete-nb').text($('.bulk-select:checked').length);
-    })
+    });
 
     // Soumet les formulaires en modale
     $(document).on('click', '.modal-form *[type="submit"], .modal-bulk-form *[type="submit"]', e => {

@@ -124,11 +124,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->group(function () {
             Route::get('/', 'index')->name('outings_index');
             Route::post('/filter', 'filter')->name('outings_filter');
-            Route::get('/get/{id}', 'get')->name('outings_get');
+            Route::get('/get/{id}', 'getOuting')->name('outings_get');
+            Route::get('/get-all', 'getAllOutings')->name('outings_get_all');
             Route::post('/store', 'storeOuting')->name('outings_store');
             Route::get('/delete/{id}', 'deleteOuting')->name('outings_delete');
             Route::post('/bulk-store', 'bulkStoreOutings')->name('outings_bulk_store');
             Route::post('/bulk-delete', 'bulkDeleteOutings')->name('outings_bulk_delete');
+            Route::post('/search-transac', 'getTransactions')->name('outings_item_transac_search');
             Route::get('/item/get', 'getItem')->name('outings_item_get');
             Route::post('/item/store', 'storeItem')->name('outings_item_store');
             Route::get('/item/delete/{id}', 'deleteItem')->name('outings_item_delete');
