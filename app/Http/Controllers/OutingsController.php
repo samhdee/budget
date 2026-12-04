@@ -63,12 +63,188 @@ class OutingsController extends Controller
         return response()->json(['item' => OutingItem::getOne($id)]);
     }
 
-    public function storeItem(Request $request)
+    public function getTransactions(Request $request)
     {
+        $data = $request->validate([
+            'occurred_at' => ['required', 'date'],
+            'beneficiary_name' => ['nullable', 'max:255'],
+        ]);
 
+        $filters = [
+            'sign' => AmountSign::negative->value,
+            'date_start' => Carbon::parse($data['occurred_at'])->clone()->subDays(3),
+            'date_end' => Carbon::parse($data['occurred_at']),
+        ];
+
+        $transactions = Transaction::getSearchList($filters);
+        $transactions_formatted = [];
+
+        foreach ($transactions as $transaction) {
+            $transactions_formatted[] = [
+                'id' => $transaction->id,
+                'occurred_at' => $transaction->occurred_at->format('d/m/Y'),
+                'amount' => formatAmount($transaction->amount) . '€',
+                'benef_name' => !empty($transaction->beneficiary->pretty_name)
+                    ? $transaction->beneficiary->pretty_name
+                    : $transaction->beneficiary->raw_name,
+            ];
+        }
+
+        return response()->json([
+            'results' => $transactions_formatted,
+        ]);
     }
 
-    public function get(int $id)
+    /**
+     * @throws Throwable
+     */
+    public function storeItem(Request $request)
+    {
+        $data = $request->validate([
+            'id' => ['nullable', 'integer', 'exists:' . OutingItem::class],
+            'occurred_at' => ['required', 'max:255'],
+            'outing_id' => ['required', 'decimal:2'],
+            'outings.*' => Rule::forEach(function () {
+                return [
+                    Rule::exists(Outing::class, 'id'),
+                ];
+            }),
+            'description' => ['nullable', 'max:255'],
+        ]);
+
+        if (!empty($data['id'])) {
+            $outing_id = $data['id'];
+            $outing = OutingItem::find($data['id']);
+            $outing->occurred_at = trim($data['name']);
+            $outing->amount = $data['amount'];
+            $outing->description = trim($data['description']) ?? null;
+
+            $outing->labels()->detach();
+
+            if (!empty($data['labels'])) {
+                $outing->labels()->attach($data['labels']);
+            }
+
+            $outing->save();
+        } else {
+            $outing = Outing::create([
+                'name' => trim($data['name']),
+                'amount' => $data['amount'],
+                'description' => $data['description'] ?? null,
+            ]);
+
+            if (!empty($data['labels'])) {
+                $outing->labels()->attach($data['labels']);
+            }
+
+            $outing_id = $outing->id;
+        }
+
+        return response()->json([
+            'updated' => $outing_id,
+            'view' => view('outings.handle', [
+                'outings' => Outing::getList($request->input('filters')),
+                'sort_dir_outings_name' => $this->getSortDir($request, SortDirection::asc),
+                'sort_dir_outings_amount' => $this->getSortDir($request, SortDirection::desc),
+            ])->render(),
+        ]);
+    }
+
+    /**
+     * @throws Throwable
+     */
+    public function deleteItem(int $item_id)
+    {
+        \validator(\request()->route()->parameters(), [
+            'id' => ['required', 'integer', 'exists:' . OutingItem::class],
+        ])->validate();
+
+        return response()->json([
+            'deleted' => OutingItem::where('id', $item_id)->delete(),
+            'view' => view('outings.handle', [
+                'outings' => OutingItem::getList(),
+                'sort_dir_items_name' => SortDirection::asc,
+                'sort_dir_items_amount' => SortDirection::desc,
+            ])->render(),
+        ]);
+    }
+
+    /**
+     * bulkStore
+     *
+     * @param Request $request
+     * @return JsonResponse
+     * @throws Throwable
+     */
+    public function bulkStoreItems(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'item_ids.*' => Rule::forEach(function ($value, string $attribute) {
+                return [
+                    Rule::exists(OutingItem::class, 'id'),
+                ];
+            }),
+            'occurred_at' => ['nullable', 'date'],
+        ]);
+
+        $nb_updated = 0;
+
+        if (!empty($data['occurred_at'])) {
+            $update_data['occurred_at'] = $data['occurred_at'];
+        }
+
+        if (!empty($update_data)) {
+            $nb_updated = Outing::whereIn('id', $data['item_ids'])
+                ->update($update_data);
+        }
+
+        if (empty($nb_updated)) {
+            return response()->json(['message' => 'Rien à mettre à jour'], 426);
+        }
+
+        return response()->json([
+            'updated' => $nb_updated,
+            'view' => view('outings.handle', [
+                'outings' => OutingItem::getList(),
+                'sort_dir_items_name' => SortDirection::asc,
+                'sort_dir_items_amount' => SortDirection::desc,
+            ])->render(),
+        ]);
+    }
+
+    /**
+     * @throws Throwable
+     */
+    public function bulkDeleteItems(Request $request)
+    {
+        $data = $request->validate([
+            'item_ids.*' => Rule::forEach(function () {
+                return [
+                    Rule::exists(Outing::class, 'id'),
+                ];
+            }),
+        ]);
+
+        return response()->json([
+            'deleted' => Outing::whereIn('id', $data['item_ids'])->delete(),
+            'view' => view('outings.handle', [
+                'outings' => OutingItem::getList(),
+                'sort_dir_items_name' => SortDirection::asc,
+                'sort_dir_items_amount' => SortDirection::desc,
+            ])->render()
+        ]);
+    }
+
+    public function getAllOutings()
+    {
+        return response()->json(['results' => Outing::query()
+            ->select(['id', 'name'])
+            ->orderBy('name')
+            ->get()
+        ]);
+    }
+
+    public function getOuting(int $id)
     {
         return response()->json(['item' => Outing::getOne($id)]);
     }
