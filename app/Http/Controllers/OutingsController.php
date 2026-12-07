@@ -28,6 +28,7 @@ class OutingsController extends Controller
     public function index(): View
     {
         $now = Carbon::now();
+        // dd(OutingItem::getList()->toArray());
 
         return view('outings.index', [
             'outings' => Outing::getList(),
@@ -99,11 +100,17 @@ class OutingsController extends Controller
     {
         $data = $request->validate([
             'id' => ['nullable', 'integer', 'exists:' . OutingItem::class],
-            'occurred_at' => ['required', 'max:255'],
-            'outing_id' => ['required', 'decimal:2'],
-            'outings.*' => Rule::forEach(function () {
+            'name' => ['required', 'max:255'],
+            'occurred_at' => ['required', 'date'],
+            'outings_ids.*' => Rule::forEach(function () {
                 return [
                     Rule::exists(Outing::class, 'id'),
+                ];
+            }),
+            'outings_ids' => ['nullable', 'exists:' . Outing::class . ',id'],
+            'transactions_ids.*' => Rule::forEach(function () {
+                return [
+                    Rule::exists(Transaction::class, 'id'),
                 ];
             }),
             'description' => ['nullable', 'max:255'],
@@ -111,30 +118,40 @@ class OutingsController extends Controller
 
         if (!empty($data['id'])) {
             $outing_id = $data['id'];
-            $outing = OutingItem::find($data['id']);
-            $outing->occurred_at = trim($data['name']);
-            $outing->amount = $data['amount'];
-            $outing->description = trim($data['description']) ?? null;
+            $item = OutingItem::find($data['id']);
+            $item->occurred_at = trim($data['name']);
+            $item->description = trim($data['description']) ?? null;
 
-            $outing->labels()->detach();
+            $item->outings()->detach();
 
-            if (!empty($data['labels'])) {
-                $outing->labels()->attach($data['labels']);
+            if (!empty($data['outings_ids'])) {
+                $item->outings()->attach($data['outings_ids']);
             }
 
-            $outing->save();
+            $item->transactions()->detach();
+
+            if (!empty($data['transactions_ids'])) {
+                $item->transactions()->attach($data['transactions_ids']);
+            }
+
+            $item->save();
         } else {
-            $outing = Outing::create([
+            $item = OutingItem::create([
                 'name' => trim($data['name']),
-                'amount' => $data['amount'],
+                'occurred_at' => $data['occurred_at'],
                 'description' => $data['description'] ?? null,
             ]);
 
-            if (!empty($data['labels'])) {
-                $outing->labels()->attach($data['labels']);
+            if (!empty($data['outings_ids'])) {
+                $item->outings()->attach($data['outings_ids']);
             }
 
-            $outing_id = $outing->id;
+            if (!empty($data['transactions_ids'])) {
+                $item->transactions()->attach($data['transactions_ids']);
+            }
+
+            $item->save();
+            $outing_id = $item->id;
         }
 
         return response()->json([

@@ -28,88 +28,62 @@
 
     <table class="mt-2 table table-striped table-bordered align-middle">
         <thead>
-        <tr>
-            <th>
-                <a
-                    href="#"
-                    class="sort-list"
-                    data-sort_col="label"
-                    data-sort_dir={{ $sort_dir_items_name }}
-                >
-                    Nom
-                </a>
-            </th>
+            <tr>
+                <th>
+                    <a
+                        href="#"
+                        class="sort-list"
+                        data-sort_col="label"
+                        data-sort_dir={{ $sort_dir_items_name }}
+                    >
+                        Nom
+                    </a>
+                </th>
 
-            <th style="width: 7rem">
-                <a
-                    href="#"
-                    class="sort-list"
-                    data-sort_col="amount"
-                    data-sort_dir={{ $sort_dir_items_amount }}
-                >
-                    Total
-                </a>
-            </th>
+                <th style="width: 7rem">
+                    <a
+                        href="#"
+                        class="sort-list"
+                        data-sort_col="amount"
+                        data-sort_dir={{ $sort_dir_items_amount }}
+                    >
+                        Total
+                    </a>
+                </th>
 
-            <th>Sortie</th>
-            <th style="width: 6rem"></th>
-        </tr>
+                <th>Trajet(s)</th>
+                <th>Description</th>
+                <th style="width: 6rem"></th>
+            </tr>
         </thead>
 
         <tbody>
             @php /** @var GroceryProduct $outing_item */ @endphp
             @forelse ($outings_items as $outing_item)
                 <tr>
-                    <td>
-                        <span title="{{ $outing_item->name }}">
-                            {{
-                                !empty($outing_item->pretty_name)
-                                    ? $outing_item->pretty_name
-                                    : $outing_item->name
-                            }}
-                        </span>
-                    </td>
-
+                    <td>{{ $outing_item->name }}</td>
                     <td>{{ formatAmount($outing_item->items_sum_price) }}€</td>
 
                     <td>
-                        @if (!empty($outing_item->brand))
-                            {{ $outing_item->brand->name }}
-                        @else
-                            –
+                        @if (!empty($outing_item->outings))
+                            <ul>
+                                @foreach ($outing_item->outings as $outing)
+                                    <li>{{ $outing->name }} - {{ $outing->amount }}€</li>
+                                @endforeach
+                            </ul>
                         @endif
                     </td>
 
-                    <td>
-                        <a
-                            href="javascript:void(0)"
-                            data-bs-toggle="modal"
-                            data-bs-target="#modal-groc-categ-form"
-                            data-item_id="{{ $outing_item->category->id }}"
-                            data-url="{{ route('groceries_category_get', $outing_item->category->id) }}"
-                            data-action="edit"
-                            data-type="catégorie"
-                            title="{{ $outing_item->category->name }}"
-                        >
-                            {{
-                                !empty($outing_item->category->pretty_name)
-                                    ? $outing_item->category->pretty_name
-                                    : $outing_item->category->name
-                            }}
-                        </a>
-                    </td>
-
                     <td>{{ $outing_item->description }}</td>
-                    <td>{{ $outing_item->provider->name }}</td>
 
                     <td class="text-center">
                         <button
                             type="button"
                             class="btn btn-sm btn-primary"
                             data-bs-toggle="modal"
-                            data-bs-target="#modal-groc-product-form"
+                            data-bs-target="#modal-outing-item-form"
                             data-item_id="{{ $outing_item->id }}"
-                            data-url="{{ route('groceries_product_get', $outing_item->id) }}"
+                            data-url="{{ route('outings_item_get', $outing_item->id) }}"
                             data-action="edit"
                             data-type="produit"
                         >
@@ -128,7 +102,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="7" class="text-center text-muted fst-italic">
+                    <td colspan=5" class="text-center text-muted fst-italic">
                         <i class="fa-solid fa-ban me-1"></i> Aucun résultat
                     </td>
                 </tr>

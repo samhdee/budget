@@ -16,7 +16,7 @@
                 id="outing-edit-form"
                 class="mt-4"
                 method="POST"
-                action="{{ route('outings_store') }}"
+                action="{{ route('outings_item_store') }}"
                 data-list="#outings-handle-wrapper"
             >
                 <div class="modal-header">
@@ -66,19 +66,16 @@
                         <label>Transaction(s)</label>
 
                         <div class="outing-item-transactions-ids-wrapper row align-items-center position-relative">
-                            <input
-                                name="transaction_ids[]"
-                                class="item-transaction-id"
-                                type="text"
-                            />
-
                             <div class="col-10">
-                                <input
-                                    class="item-transaction-search form-control"
-                                    type="text"
+                                <select
+                                    class="item-transaction-search form-select select2"
                                     data-url="{{ route('outings_item_transac_search') }}"
+                                    name="transactions_ids[]"
+                                    multiple
                                     disabled
-                                />
+                                >
+                                    <option value=""></option>
+                                </select>
                             </div>
 
                             <div class="col-2">
@@ -89,16 +86,6 @@
                                 <button class="d-none btn btn-sm btn-danger remove-item-transaction">
                                     <i class="fas fa-minus"></i>
                                 </button>
-                            </div>
-
-                            <div class="d-none position-absolute item-transactions-list">
-                                <div class="d-none p-1 item-transaction-list-item template" role="button">
-                                    <span class="item-transaction-date"></span>
-                                    :
-                                    <span class="item-transaction-amount"></span>
-                                    –
-                                    <span class="item-transaction-benef-name"></span>
-                                </div>
                             </div>
                         </div>
                     </div>

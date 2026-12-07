@@ -131,7 +131,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::post('/bulk-store', 'bulkStoreOutings')->name('outings_bulk_store');
             Route::post('/bulk-delete', 'bulkDeleteOutings')->name('outings_bulk_delete');
             Route::post('/search-transac', 'getTransactions')->name('outings_item_transac_search');
-            Route::get('/item/get', 'getItem')->name('outings_item_get');
+            Route::get('/item/get/{id}', 'getItem')->name('outings_item_get');
             Route::post('/item/store', 'storeItem')->name('outings_item_store');
             Route::get('/item/delete/{id}', 'deleteItem')->name('outings_item_delete');
         });

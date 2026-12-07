@@ -33,6 +33,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  */
 class OutingItem extends Model
 {
+    protected $fillable = [
+        'name',
+        'occurred_at',
+        'description',
+    ];
     protected $table = 'outings_items';
 
     public function outings(): BelongsToMany
@@ -58,11 +63,12 @@ class OutingItem extends Model
     public static function getList($filters = []): Collection
     {
         $query = self::query()
-            ->select(['id', 'name'])
+            ->select(['id', 'name', 'occurred_at'])
             ->with([
-                'going_out:id,name,amount',
-                'going_out.labels:id,appellation'
+                'outings:id,name,amount',
+                'outings.labels:id,appellation'
             ])
+            ->oldest('occurred_at')
             ->get();
 
         return $query;
@@ -80,19 +86,20 @@ class OutingItem extends Model
     {
         $query = self::query()
             ->select('id')
-            ->withSum('outings', 'amount');
+            ->with(['outings:id,amount']);
 
         if (!empty($filters)) {
             $query = self::applyFilters($query, $filters);
         }
 
-        $results = $query->first();
+        $results = $query->get();
 
         if (empty($results)) {
             return 0;
         }
 
-        dd($results);
+        return 0;
+        dd($results->toArray());
         return $results->sum_amount;
     }
 
@@ -108,10 +115,11 @@ class OutingItem extends Model
     public static function getOne(int $id): OutingItem
     {
         return self::query()
-            ->select(['id', 'name', 'occurred_at', 'transaction_id'])
+            ->select(['id', 'name', 'occurred_at'])
             ->with([
-                'transaction:id,amount,beneficiary_id',
-                'transaction.beneficiary:id,raw_name,pretty_name'
+                'transactions:id,amount,beneficiary_id',
+                'transactions.beneficiary:id,raw_name,pretty_name',
+                'outings:id,name,amount'
             ])
             ->where('id', $id)
             ->firstOrFail();

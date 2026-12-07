@@ -312,7 +312,7 @@ class Transaction extends Model
 
         $query = self::applyFilters($filters, $query);
 
-        return $query->orderByDesc('occurred_at')
+        return $query->oldest('occurred_at')
             ->get();
     }
 }
