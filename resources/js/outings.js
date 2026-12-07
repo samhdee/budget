@@ -71,18 +71,40 @@ $(function() {
 
     $(document).on('click', '#modal-outing-item-form .item-transaction-list-item', e => {
         const selected_item = $(e.currentTarget);
+
         $('#modal-outing-item-form .item-transaction-search:last-child').val(
             $(selected_item).find('.item-transaction-date').text() + ' : ' +
             $(selected_item).find('.item-transaction-amount').text() + ' – ' +
             $(selected_item).find('.item-transaction-benef-name').text()
         );
+
         $('#modal-outing-item-form .item-transaction-id:last-child').val($(selected_item).data('id'));
         $('#modal-outing-item-form .item-transactions-list').addClass('d-none');
         $('#modal-outing-item-form .item-transactions-list .item-transaction-list-item:not(.template)').remove();
     });
 
-    $(document).on('click', '#modal-outing-item-form *:not(.item-transaction-list)', () => {
+    $(document).on('click', '#modal-outing-item-form', e => {
+        console.log(e.target.className);
+
+        if ($(e.target).closest('.item-transaction-list, .item-transaction-search').length) {
+            return;
+        }
+
         $('#modal-outing-item-form .item-transactions-list').addClass('d-none');
         $('#modal-outing-item-form .item-transactions-list .item-transaction-list-item:not(.template)').remove();
+    });
+
+    $(document).on('click', '#modal-outing-item-form .add-item-transaction:not(disabled)', e => {
+        e.preventDefault();
+
+        const clone = $(e.currentTarget)
+            .parents('.outing-item-transactions-ids-wrapper')
+            .first()
+            .clone();
+        $(clone).addClass('mt-1');
+        $(clone).find('input.item-transaction-id').val('');
+        $(clone).find('input.item-transaction-search').val('');
+        $(clone).find('button.remove-item-transaction').removeClass('d-none');
+        $(e.currentTarget).parents('.form-field').append(clone);
     });
 });

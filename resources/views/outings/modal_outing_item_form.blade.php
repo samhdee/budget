@@ -65,12 +65,11 @@
                     <div class="mt-3 form-field">
                         <label>Transaction(s)</label>
 
-                        <div class="row align-items-center position-relative">
+                        <div class="outing-item-transactions-ids-wrapper row align-items-center position-relative">
                             <input
                                 name="transaction_ids[]"
-                                class="item-transaction-id d-none"
+                                class="item-transaction-id"
                                 type="text"
-                                data-url="{{ route('outings_item_transac_search') }}"
                             />
 
                             <div class="col-10">
@@ -85,6 +84,10 @@
                             <div class="col-2">
                                 <button class="btn btn-sm btn-success add-item-transaction" disabled>
                                     <i class="fas fa-plus"></i>
+                                </button>
+
+                                <button class="d-none btn btn-sm btn-danger remove-item-transaction">
+                                    <i class="fas fa-minus"></i>
                                 </button>
                             </div>
 

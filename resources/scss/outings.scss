@@ -14,5 +14,10 @@
             background: $body-bg;
             z-index: 9999;
         }
+
+        .add-item-transaction,
+        .remove-item-transaction {
+            padding: .2rem .15rem .25rem;
+        }
     }
 }
