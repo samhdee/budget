@@ -109,10 +109,13 @@ $(function () {
                                     $(form_element).find(`option[value="${response.item[i][j].id}"]`)
                                         .prop('selected', true);
                                 }
+
+                                if ($(form_element).hasClass('select2')) {
+                                    $(form_element).trigger('change');
+                                }
                             });
                         }
                     } else if ($(form_element).prop('type') === 'date') {
-
                         const formatted_date = response.item[i].split('T');
                         $(form_element).val(formatted_date[0]);
                     } else {

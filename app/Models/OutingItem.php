@@ -64,6 +64,8 @@ class OutingItem extends Model
                 'outings:id,name,amount',
                 'outings.labels:id,appellation'
             ])
+            ->withSum('transactions', 'amount')
+            ->withSum('outings', 'amount')
             ->oldest('occurred_at')
             ->get();
 

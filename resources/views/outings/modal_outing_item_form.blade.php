@@ -17,7 +17,7 @@
                 class="mt-4"
                 method="POST"
                 action="{{ route('outings_item_store') }}"
-                data-list="#outings-handle-wrapper"
+                data-list="#outings-list-wrapper"
             >
                 <div class="modal-header">
                     <h3 id="outing-item-form-label" class="modal-title fs-4"></h3>

@@ -2,6 +2,10 @@ import './helpers/filters.js';
 import './helpers/forms.js';
 
 $(function() {
+    $(document).on('show.bs.modal', '#modal-outing-item-form', () => {
+        $('#modal-outing-item-form #item-transactions').empty();
+    });
+
     $(document).on('shown.bs.modal', '#modal-outing-item-form', () => {
         $('#modal-outing-item-form .item-transactions-list').addClass('d-none');
         $('#modal-outing-item-form .item-transactions-list .item-transaction-list-item:not(.template)').remove();
@@ -47,7 +51,6 @@ $(function() {
                 },
                 response => {
                     if (typeof response.results !== 'undefined') {
-                        $('#modal-outing-item-form #item-transactions').empty();
                         $('#modal-outing-item-form #item-transactions').append('<option value=""></option>');
 
                         for (let i in response.results) {

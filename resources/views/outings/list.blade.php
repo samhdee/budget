@@ -63,7 +63,7 @@
             @forelse ($outings_items as $outing_item)
                 <tr>
                     <td>{{ Carbon::parse($outing_item->occurred_at)->format('d/m/Y') }}</td>
-                    <td>{{ formatAmount($outing_item->items_sum_price) }}€</td>
+                    <td>{{ formatAmount($outing_item->transactions_sum_amount - $outing_item->outings_sum_amount) }}€</td>
 
                     <td>
                         @if (!empty($outing_item->outings))
@@ -106,6 +106,7 @@
                             class="ms-1 btn btn-sm btn-danger btn-action confirm-before-action"
                             data-url="{{ route('outings_item_delete', $outing_item->id) }}"
                             data-message="Supprimer cet item ?"
+                            data-list="#outings-list-wrapper"
                         >
                             <i class="fas fa-trash"></i>
                         </button>
