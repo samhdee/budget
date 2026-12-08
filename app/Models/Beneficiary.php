@@ -78,6 +78,13 @@ class Beneficiary extends Model
         );
     }
 
+    public function getName(): ?string
+    {
+        return !empty($this->pretty_name)
+            ? $this->pretty_name
+            : $this->raw_name;
+    }
+
     public static function getList($filters = [], $sort = []): LengthAwarePaginator
     {
         $query = self::query()

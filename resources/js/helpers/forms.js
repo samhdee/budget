@@ -95,16 +95,33 @@ $(function () {
                     if ($(form_element).prop('type') === 'checkbox') {
                         $(form_element).prop('checked', response.item[i] == '1' ? 'checked' : '');
                     } else if ($(form_element).prop('multiple')) {
-                        $(form_element).find('option:selected').prop('selected', '');
+                        if ($(form_element).find('option').length > 0) {
+                            $(form_element).find('option:selected').prop('selected', '');
 
-                        for (const j in response.item[i]) {
-                            $(form_element).find(`option[value="${response.item[i][j].id}"]`).prop('selected', true);
+                            for (const j in response.item[i]) {
+                                $(form_element).find(`option[value="${response.item[i][j].id}"]`).prop('selected', true);
+                            }
+                        } else {
+                            $(form_element).on('options:loaded', () => {
+                                $(form_element).find('option:selected').prop('selected', '');
+
+                                for (const j in response.item[i]) {
+                                    $(form_element).find(`option[value="${response.item[i][j].id}"]`)
+                                        .prop('selected', true);
+                                }
+                            });
                         }
                     } else if ($(form_element).prop('type') === 'date') {
+
                         const formatted_date = response.item[i].split('T');
                         $(form_element).val(formatted_date[0]);
                     } else {
                         $(form_element).val(response.item[i]);
+                    }
+
+                    // Déclenche l'événement change si l’élément le demande (parce qu’on est polis ici)
+                    if ($(form_element).hasClass('trigger-change-onload')) {
+                        $(form_element).trigger('change');
                     }
                 }
 

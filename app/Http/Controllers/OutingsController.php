@@ -28,7 +28,6 @@ class OutingsController extends Controller
     public function index(): View
     {
         $now = Carbon::now();
-        // dd(OutingItem::getList()->toArray());
 
         return view('outings.index', [
             'outings' => Outing::getList(),
@@ -36,7 +35,7 @@ class OutingsController extends Controller
             'labels' => Label::getDropdownList(),
             'first_date' => OutingItem::getFirstDate(),
             'total_amount' => OutingItem::getTotalAmount(),
-            'sort_dir_items_name' => SortDirection::asc,
+            'sort_dir_items_date' => SortDirection::asc,
             'sort_dir_items_amount' => SortDirection::desc,
             'sort_dir_outings_amount' => SortDirection::desc,
             'sort_dir_outings_name' => SortDirection::asc,
@@ -51,7 +50,7 @@ class OutingsController extends Controller
             'outings_items' => OutingItem::getList($request->input('filters')),
             'first_date' => OutingItem::getFirstDate(),
             'total_amount' => OutingItem::getTotalAmount(),
-            'sort_dir_items_name' => $this->getSortDir($request, SortDirection::asc),
+            'sort_dir_items_date' => $this->getSortDir($request, SortDirection::asc),
             'sort_dir_items_amount' => $this->getSortDir($request, SortDirection::desc),
         ]);
     }
@@ -100,54 +99,53 @@ class OutingsController extends Controller
     {
         $data = $request->validate([
             'id' => ['nullable', 'integer', 'exists:' . OutingItem::class],
-            'name' => ['required', 'max:255'],
             'occurred_at' => ['required', 'date'],
-            'outings_ids.*' => Rule::forEach(function () {
+            'outings.*' => Rule::forEach(function () {
                 return [
                     Rule::exists(Outing::class, 'id'),
                 ];
             }),
-            'outings_ids' => ['nullable', 'exists:' . Outing::class . ',id'],
-            'transactions_ids.*' => Rule::forEach(function () {
+            'outings' => ['nullable', 'exists:' . Outing::class . ',id'],
+            'transactions.*' => Rule::forEach(function () {
                 return [
                     Rule::exists(Transaction::class, 'id'),
                 ];
             }),
+            'transactions' => ['nullable', 'exists:' . Transaction::class . ',id'],
             'description' => ['nullable', 'max:255'],
         ]);
 
         if (!empty($data['id'])) {
             $outing_id = $data['id'];
             $item = OutingItem::find($data['id']);
-            $item->occurred_at = trim($data['name']);
+            $item->occurred_at = trim($data['occurred_at']);
             $item->description = trim($data['description']) ?? null;
 
             $item->outings()->detach();
 
-            if (!empty($data['outings_ids'])) {
-                $item->outings()->attach($data['outings_ids']);
+            if (!empty($data['outings'])) {
+                $item->outings()->attach($data['outings']);
             }
 
             $item->transactions()->detach();
 
-            if (!empty($data['transactions_ids'])) {
-                $item->transactions()->attach($data['transactions_ids']);
+            if (!empty($data['transactions'])) {
+                $item->transactions()->attach($data['transactions']);
             }
 
             $item->save();
         } else {
             $item = OutingItem::create([
-                'name' => trim($data['name']),
                 'occurred_at' => $data['occurred_at'],
                 'description' => $data['description'] ?? null,
             ]);
 
-            if (!empty($data['outings_ids'])) {
-                $item->outings()->attach($data['outings_ids']);
+            if (!empty($data['outings'])) {
+                $item->outings()->attach($data['outings']);
             }
 
-            if (!empty($data['transactions_ids'])) {
-                $item->transactions()->attach($data['transactions_ids']);
+            if (!empty($data['transactions'])) {
+                $item->transactions()->attach($data['transactions']);
             }
 
             $item->save();
@@ -156,10 +154,12 @@ class OutingsController extends Controller
 
         return response()->json([
             'updated' => $outing_id,
-            'view' => view('outings.handle', [
-                'outings' => Outing::getList($request->input('filters')),
-                'sort_dir_outings_name' => $this->getSortDir($request, SortDirection::asc),
-                'sort_dir_outings_amount' => $this->getSortDir($request, SortDirection::desc),
+            'view' => view('outings.list', [
+                'outings_items' => OutingItem::getList(),
+                'first_date' => OutingItem::getFirstDate(),
+                'total_amount' => OutingItem::getTotalAmount(),
+                'sort_dir_items_date' => SortDirection::asc,
+                'sort_dir_items_amount' => SortDirection::desc,
             ])->render(),
         ]);
     }
@@ -175,9 +175,11 @@ class OutingsController extends Controller
 
         return response()->json([
             'deleted' => OutingItem::where('id', $item_id)->delete(),
-            'view' => view('outings.handle', [
-                'outings' => OutingItem::getList(),
-                'sort_dir_items_name' => SortDirection::asc,
+            'view' => view('outings.list', [
+                'outings_items' => OutingItem::getList(),
+                'first_date' => OutingItem::getFirstDate(),
+                'total_amount' => OutingItem::getTotalAmount(),
+                'sort_dir_items_date' => SortDirection::asc,
                 'sort_dir_items_amount' => SortDirection::desc,
             ])->render(),
         ]);
@@ -218,9 +220,11 @@ class OutingsController extends Controller
 
         return response()->json([
             'updated' => $nb_updated,
-            'view' => view('outings.handle', [
-                'outings' => OutingItem::getList(),
-                'sort_dir_items_name' => SortDirection::asc,
+            'view' => view('outings.list', [
+                'outings_items' => OutingItem::getList(),
+                'first_date' => OutingItem::getFirstDate(),
+                'total_amount' => OutingItem::getTotalAmount(),
+                'sort_dir_items_date' => SortDirection::asc,
                 'sort_dir_items_amount' => SortDirection::desc,
             ])->render(),
         ]);
@@ -241,9 +245,11 @@ class OutingsController extends Controller
 
         return response()->json([
             'deleted' => Outing::whereIn('id', $data['item_ids'])->delete(),
-            'view' => view('outings.handle', [
-                'outings' => OutingItem::getList(),
-                'sort_dir_items_name' => SortDirection::asc,
+            'view' => view('outings.list', [
+                'outings_items' => OutingItem::getList(),
+                'first_date' => OutingItem::getFirstDate(),
+                'total_amount' => OutingItem::getTotalAmount(),
+                'sort_dir_items_date' => SortDirection::asc,
                 'sort_dir_items_amount' => SortDirection::desc,
             ])->render()
         ]);

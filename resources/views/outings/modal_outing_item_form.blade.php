@@ -7,44 +7,36 @@
     id="modal-outing-item-form"
     class="modal fade modal-form"
     tabindex="-1"
-    aria-labelledby="outing-form-label"
+    aria-labelledby="outing-item-form-label"
     aria-hidden="true"
 >
     <div class="modal-dialog">
         <div class="modal-content">
             <form
-                id="outing-edit-form"
+                id="outing-item-edit-form"
                 class="mt-4"
                 method="POST"
                 action="{{ route('outings_item_store') }}"
                 data-list="#outings-handle-wrapper"
             >
                 <div class="modal-header">
-                    <h3 class="modal-title fs-4" id="outing-form-label"></h3>
+                    <h3 id="outing-item-form-label" class="modal-title fs-4"></h3>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
 
                 <div class="modal-body">
                     <div class="d-none alert alert-danger"></div>
 
-                    <input type="hidden" id="item-id" name="id"/>
-
-                    <div class="form-floating form-field">
-                        <input
-                            id="item-name"
-                            type="text"
-                            name="name"
-                            class="form-control"
-                            maxlength="255"
-                            autocomplete="off"
-                            required
-                        />
-
-                        <label for="item-name">Nom *</label>
-                    </div>
+                    <input id="item-id" type="hidden" name="id" />
 
                     <div class="mt-3 form-floating form-field">
-                        <input id="item-occurred-at" type="date" name="occurred_at" class="form-control" required />
+                        <input
+                            id="item-occurred-at"
+                            type="date"
+                            name="occurred_at"
+                            class="trigger-change-onload form-control"
+                            required
+                        />
                         <label for="item-occurred-at">Date *</label>
                     </div>
 
@@ -53,7 +45,7 @@
 
                         <select
                             id="item-outings-ids"
-                            name="outings_ids"
+                            name="outings"
                             class="select2 form-select"
                             style="width: 100%;"
                             multiple
@@ -65,29 +57,15 @@
                     <div class="mt-3 form-field">
                         <label>Transaction(s)</label>
 
-                        <div class="outing-item-transactions-ids-wrapper row align-items-center position-relative">
-                            <div class="col-10">
-                                <select
-                                    class="item-transaction-search form-select select2"
-                                    data-url="{{ route('outings_item_transac_search') }}"
-                                    name="transactions_ids[]"
-                                    multiple
-                                    disabled
-                                >
-                                    <option value=""></option>
-                                </select>
-                            </div>
-
-                            <div class="col-2">
-                                <button class="btn btn-sm btn-success add-item-transaction" disabled>
-                                    <i class="fas fa-plus"></i>
-                                </button>
-
-                                <button class="d-none btn btn-sm btn-danger remove-item-transaction">
-                                    <i class="fas fa-minus"></i>
-                                </button>
-                            </div>
-                        </div>
+                        <select
+                            id="item-transactions"
+                            class="item-transaction-search form-select select2"
+                            data-url="{{ route('outings_item_transac_search') }}"
+                            name="transactions"
+                            multiple
+                            disabled
+                        >
+                        </select>
                     </div>
 
                     <div class="mt-3 form-floating form-field">

@@ -11,6 +11,9 @@ $(function() {
             {},
             response => {
                 if (typeof response.results !== 'undefined') {
+                    $('#item-outings-ids').empty();
+                    $('#item-outings-ids').append($('<option value=""></option>'));
+
                     for (let i in response.results) {
                         $('#item-outings-ids').append($(
                             `<option value="${response.results[i].id}">
@@ -23,6 +26,8 @@ $(function() {
             'json'
         ).then(() => {
             $('#item-outings-ids').select2({dropdownParent: '#modal-outing-item-form'});
+
+            $('#item-outings-ids').trigger('options:loaded');
         });
     });
 
@@ -31,8 +36,10 @@ $(function() {
         const date_input = $('#modal-outing-item-form #item-occurred-at');
 
         if ($(date_input).val().length > 0) {
-            $('#modal-outing-item-form .item-transaction-search, #modal-outing-item-form .add-item-transaction')
+            $('#modal-outing-item-form .item-transaction-search')
                 .prop('disabled', false);
+
+            // Récupère la liste des transactions autour de la date sélectionnée
             $.post(
                  'outings/search-transac',
                 {
@@ -40,8 +47,8 @@ $(function() {
                 },
                 response => {
                     if (typeof response.results !== 'undefined') {
-                        $('#modal-outing-item-form .item-transaction-search option').remove();
-                        $('#modal-outing-item-form .item-transaction-search').append('<option value=""></option>');
+                        $('#modal-outing-item-form #item-transactions').empty();
+                        $('#modal-outing-item-form #item-transactions').append('<option value=""></option>');
 
                         for (let i in response.results) {
                             $('#modal-outing-item-form .item-transaction-search').append(
@@ -52,34 +59,14 @@ $(function() {
                         }
                     }
                 }
-            );
+            ).then(() => {
+                $('#modal-outing-item-form #item-transactions')
+                    .select2({dropdownParent: '#modal-outing-item-form'});
+                $('#item-transactions').trigger('options:loaded');
+            });
         } else {
-            $('#modal-outing-item-form .item-transaction-search, #modal-outing-item-form .add-item-transaction')
+            $('#modal-outing-item-form .item-transaction-search')
                 .prop('disabled', true);
-        }
-    });
-
-    // Ajoute un select de transaction
-    $(document).on('click', '#modal-outing-item-form .add-item-transaction:not(disabled)', e => {
-        e.preventDefault();
-
-        const clone = $(e.currentTarget)
-            .parents('.outing-item-transactions-ids-wrapper')
-            .first()
-            .clone();
-        $(clone).addClass('mt-1');
-        $(clone).find('input.item-transaction-search').val('');
-        $(clone).find('button.remove-item-transaction').removeClass('d-none');
-        $(e.currentTarget).parents('.form-field').append(clone);
-        $('#modal-outing-item-form .remove-item-transaction.d-none').removeClass('d-none');
-    });
-
-    $(document).on('click', '#modal-outing-item-form .remove-item-transaction:not(.d-none)', e => {
-        e.preventDefault();
-        $(e.currentTarget).parents('.outing-item-transactions-ids-wrapper').remove();
-
-        if ($('#modal-outing-item-form .remove-item-transaction:not(.d-none)').length === 1) {
-            $('#modal-outing-item-form .remove-item-transaction:not(.d-none)').addClass('d-none');
         }
     });
 });

@@ -9,25 +9,21 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**
  * @property int $id
- * @property string $name
  * @property string $occurred_at
- * @property int $going_out_id
- * @property int|null $transaction_id
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property string|null $description
- * @property-read \App\Models\Outing|null $going_out
- * @property-read \App\Models\Transaction|null $transaction
+ * @property-read Collection<int, \App\Models\Outing> $outings
+ * @property-read int|null $outings_count
+ * @property-read Collection<int, \App\Models\Transaction> $transactions
+ * @property-read int|null $transactions_count
  * @method static \Illuminate\Database\Eloquent\Builder<static>|OutingItem newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|OutingItem newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|OutingItem query()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|OutingItem whereCreatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|OutingItem whereDescription($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|OutingItem whereGoingOutId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|OutingItem whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|OutingItem whereName($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|OutingItem whereOccurredAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|OutingItem whereTransactionId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|OutingItem whereUpdatedAt($value)
  * @mixin \Eloquent
  */
@@ -63,7 +59,7 @@ class OutingItem extends Model
     public static function getList($filters = []): Collection
     {
         $query = self::query()
-            ->select(['id', 'name', 'occurred_at'])
+            ->select(['id', 'occurred_at'])
             ->with([
                 'outings:id,name,amount',
                 'outings.labels:id,appellation'
@@ -115,7 +111,7 @@ class OutingItem extends Model
     public static function getOne(int $id): OutingItem
     {
         return self::query()
-            ->select(['id', 'name', 'occurred_at'])
+            ->select(['id', 'occurred_at', 'description'])
             ->with([
                 'transactions:id,amount,beneficiary_id',
                 'transactions.beneficiary:id,raw_name,pretty_name',

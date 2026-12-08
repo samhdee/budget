@@ -29,14 +29,14 @@
     <table class="mt-2 table table-striped table-bordered align-middle">
         <thead>
             <tr>
-                <th>
+                <th style="width: 5rem;">
                     <a
                         href="#"
                         class="sort-list"
                         data-sort_col="label"
-                        data-sort_dir={{ $sort_dir_items_name }}
+                        data-sort_dir={{ $sort_dir_items_date }}
                     >
-                        Nom
+                        Date
                     </a>
                 </th>
 
@@ -52,6 +52,7 @@
                 </th>
 
                 <th>Trajet(s)</th>
+                <th>Transaction(s)</th>
                 <th>Description</th>
                 <th style="width: 6rem"></th>
             </tr>
@@ -61,7 +62,7 @@
             @php /** @var GroceryProduct $outing_item */ @endphp
             @forelse ($outings_items as $outing_item)
                 <tr>
-                    <td>{{ $outing_item->name }}</td>
+                    <td>{{ Carbon::parse($outing_item->occurred_at)->format('d/m/Y') }}</td>
                     <td>{{ formatAmount($outing_item->items_sum_price) }}€</td>
 
                     <td>
@@ -69,6 +70,16 @@
                             <ul>
                                 @foreach ($outing_item->outings as $outing)
                                     <li>{{ $outing->name }} - {{ $outing->amount }}€</li>
+                                @endforeach
+                            </ul>
+                        @endif
+                    </td>
+
+                    <td>
+                        @if (!empty($outing_item->transactions))
+                            <ul>
+                                @foreach ($outing_item->transactions as $transaction)
+                                    <li>{{ $transaction->beneficiary->getName() }} : {{ $transaction->amount }}€</li>
                                 @endforeach
                             </ul>
                         @endif
