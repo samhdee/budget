@@ -195,6 +195,7 @@ class ImportBankStatementController extends Controller
 
                         $lines++;
                         $benef_result = null;
+                        $benef_raw_name = trim($benef_raw_name);
 
                         if (!empty($benef_raw_name)) {
                             $benef_result = Beneficiary::query()
