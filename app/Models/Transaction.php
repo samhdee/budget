@@ -116,7 +116,7 @@ class Transaction extends Model
     public static function getMonthTotal($filters)
     {
         $query = self::query()
-            ->select(DB::raw('SUM(ABS(amount)) as sum_amount'));
+            ->select(DB::raw('SUM(amount) as sum_amount'));
 
         if (!empty($filters)) {
             $query = self::applyFilters($filters, $query);
