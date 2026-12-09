@@ -45,7 +45,7 @@
         </div>
     </div>
 
-    <table class="mt-2 table table-striped table-bordered align-middle">
+    <table class="mt-2 table table-striped table-bordered table-hover align-middle">
         <thead>
             <th style="width: 2rem;">
                 <input type="checkbox" class="form-check bulk-select-all" />

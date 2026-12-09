@@ -22,7 +22,7 @@
         Total : <span class="fw-bold">{{ formatAmount(abs($recurrences->pluck('amount')->sum())) }}€</span>
     </div>
 
-    <table class="mt-3 table table-striped table-bordered align-middle">
+    <table class="mt-3 table table-striped table-bordered table-hover align-middle">
         <thead>
             <tr>
                 <th style="width: 2rem;">

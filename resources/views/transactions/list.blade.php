@@ -38,7 +38,7 @@
         </div>
     </div>
 
-    <table class="mt-2 table table-striped table-bordered align-middle">
+    <table class="mt-2 table table-striped table-bordered table-hover align-middle">
         <thead>
             <tr>
                 <th style="width: 2rem;">
