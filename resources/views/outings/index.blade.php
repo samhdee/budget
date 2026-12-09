@@ -1,7 +1,7 @@
 @extends('includes.layout')
 
 @section('title')
-    Courses
+    Sorties
 @endsection
 
 @section('vite_imports')

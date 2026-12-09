@@ -31,10 +31,10 @@ class OutingsController extends Controller
 
         return view('outings.index', [
             'outings' => Outing::getList(),
-            'outings_items' => OutingItem::getList(),
+            'outings_items' => OutingItem::getList(['month' => $now->format('Y-m')]),
             'labels' => Label::getDropdownList(),
             'first_date' => OutingItem::getFirstDate(),
-            'total_amount' => OutingItem::getTotalAmount(),
+            'total_amount' => OutingItem::getTotalAmount(['month' => $now->format('Y-m')]),
             'sort_dir_items_date' => SortDirection::asc,
             'sort_dir_items_amount' => SortDirection::desc,
             'sort_dir_outings_amount' => SortDirection::desc,
@@ -42,14 +42,12 @@ class OutingsController extends Controller
         ]);
     }
 
-    public function filter(Request $request)
+    public function filterItems(Request $request)
     {
         // @TODO: Ajouter des règles de validation
-        return view('outings.tabs', [
-            'outings' => Outing::getList($request->input('filters')),
+        return view('outings.list', [
             'outings_items' => OutingItem::getList($request->input('filters')),
-            'first_date' => OutingItem::getFirstDate(),
-            'total_amount' => OutingItem::getTotalAmount(),
+            'total_amount' => OutingItem::getTotalAmount($request->input('filters')),
             'sort_dir_items_date' => $this->getSortDir($request, SortDirection::asc),
             'sort_dir_items_amount' => $this->getSortDir($request, SortDirection::desc),
         ]);
@@ -68,7 +66,6 @@ class OutingsController extends Controller
         ]);
 
         $filters = [
-            'sign' => AmountSign::negative->value,
             'date_start' => Carbon::parse($data['occurred_at'])->clone(),
             'date_end' => Carbon::parse($data['occurred_at'])->addDays(3),
         ];

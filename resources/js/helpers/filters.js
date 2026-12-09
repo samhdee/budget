@@ -83,6 +83,11 @@ $(function () {
     $(document).on('click', '.all-filter-reset', () => {
         $('.filters-wrapper select, .filters-wrapper input').each((i, el) => {
             const value = $(el).data('default_value') ?? '';
+            $(el).val(value);
+
+            if ($(el).hasClass('select2')) {
+                $(el).trigger('change');
+            }
         });
         $('.filters-wrapper select, .filters-wrapper input').first().trigger('change');
     });

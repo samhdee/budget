@@ -1,4 +1,7 @@
-@php use App\Enums\TransactionType; @endphp
+@php
+    use App\Enums\TransactionType;
+    use Carbon\Carbon;
+@endphp
 
 <div class="d-flex justify-content-between align-items-center">
     <div
@@ -7,34 +10,18 @@
         data-url="{{ route('outings_filter') }}"
         data-target="#outings-list-wrapper"
     >
-        <div class="filter-wrapper with-reset form-floating">
-            <input
-                id="outings-filter-name"
-                type="text"
-                name="name"
-                class="form-control"
-                size="30"
-            />
-
-            <label for="benef-filter-benef">Sortie</label>
-
-            <button
-                type="button"
-                class="filter-reset d-none btn btn-sm btn-close-white"
-                data-target="#outings-filter-name"
-            >
-                <i class="fas fa-xmark-circle"></i>
-            </button>
-        </div>
-
         <div class="filter-wrapper form-floating">
-            <select id="outings-filter-transac" name="with_transac" class="form-select" style="width: 130px">
-                <option value="">Tout</option>
-                <option value="true">Avec</option>
-                <option value="false">Sans</option>
+            <select id="outings-filter-id" name="outing_id" class="form-select">
+                <option value=""></option>
+
+                @foreach ($outings as $outing)
+                    <option value="{{ $outing->id }}">
+                        {{ $outing->name }}
+                    </option>
+                @endforeach
             </select>
 
-            <label for="outings-filter-transac">Transactions</label>
+            <label for="outings-filter-id">Sortie</label>
         </div>
 
         <div class="filter-wrapper form-floating">
@@ -47,6 +34,20 @@
             </select>
 
             <label for="outings-filter-label">Label par défaut</label>
+        </div>
+
+        <div class="form-floating">
+            <input
+                type="month"
+                name="month"
+                class="form-control"
+                min="{{ Carbon::parse($first_date->occurred_at)->startOfMonth()->format('Y-m') }}"
+                max="{{ Carbon::now()->format('Y-m') }}"
+                value="{{ Carbon::now()->format('Y-m') }}"
+                data-default_value="{{ Carbon::now()->format('Y-m') }}"
+            />
+
+            <label for="transac-filter-month">Mois</label>
         </div>
 
         <div>

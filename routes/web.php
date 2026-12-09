@@ -123,7 +123,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->prefix('outings')
         ->group(function () {
             Route::get('/', 'index')->name('outings_index');
-            Route::post('/filter', 'filter')->name('outings_filter');
+            Route::post('/filter', 'filterItems')->name('outings_filter');
             Route::get('/get/{id}', 'getOuting')->name('outings_get');
             Route::get('/get-all', 'getAllOutings')->name('outings_get_all');
             Route::post('/store', 'storeOuting')->name('outings_store');
