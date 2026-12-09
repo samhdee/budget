@@ -41,7 +41,10 @@
                 type="month"
                 name="month"
                 class="form-control"
-                min="{{ Carbon::parse($first_date->occurred_at)->startOfMonth()->format('Y-m') }}"
+                min="{{ !empty($first_date->occurred_at)
+                    ? Carbon::parse($first_date->occurred_at)->startOfMonth()->format('Y-m')
+                    : ''
+                }}"
                 max="{{ Carbon::now()->format('Y-m') }}"
                 value="{{ Carbon::now()->format('Y-m') }}"
                 data-default_value="{{ Carbon::now()->format('Y-m') }}"
