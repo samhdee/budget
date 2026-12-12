@@ -219,7 +219,7 @@ class ImportBankStatementController extends Controller
                             'file' => $file,
                         ]);
 
-                        if ($benef_result->labels->isNotEmpty()) {
+                        if (!empty($benef_result->labels) && $benef_result->labels->isNotEmpty()) {
                             $transaction->labels()->attach($benef_result->labels);
                         }
 
