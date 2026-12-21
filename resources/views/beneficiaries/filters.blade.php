@@ -40,6 +40,8 @@
         <div class="filter-wrapper form-floating">
             <select id="benef-filter-categ" name="category_id" class="form-select" style="width: 160px;">
                 <option value=""></option>
+                <option value="__without">Sans</option>
+                <option value="__with">Avec</option>
 
                 @foreach ($categories as $category)
                     <option value="{{ $category->id }}">{{ $category->appellation }}</option>

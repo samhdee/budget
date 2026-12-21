@@ -114,9 +114,15 @@ class Beneficiary extends Model
         }
 
         if (!empty($filters['category_id'])) {
-            $query->whereHas('category', function (Builder $query) use ($filters) {
-                $query->where('id', $filters['category_id']);
-            });
+            if ($filters['category_id'] === '__without') {
+                $query->whereDoesntHave('category');
+            } elseif ($filters['category_id'] === '__with') {
+                $query->whereHas('category');
+            } else {
+                $query->whereHas('category', function (Builder $query) use ($filters) {
+                    $query->where('id', $filters['category_id']);
+                });
+            }
         }
 
         if (!empty($filters['label_id'])) {
