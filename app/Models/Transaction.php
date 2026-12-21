@@ -3,11 +3,13 @@
 namespace App\Models;
 
 use App\Enums\AmountSign;
+use App\Enums\TransactionType;
 use Eloquent;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -27,10 +29,14 @@ use Illuminate\Support\Facades\DB;
  * @property string|null $file
  * @property string|null $notes
  * @property int|null $recurring_pattern_id
+ * @property string $occurred_at_time
+ * @property int|null $paypal_transaction_id
  * @property-read \App\Models\Beneficiary|null $beneficiary
  * @property-read \App\Models\Category|null $category
  * @property-read Collection<int, \App\Models\Label> $labels
  * @property-read int|null $labels_count
+ * @property-read Transaction|null $lcl_transaction
+ * @property-read Transaction|null $paypal_transaction
  * @property-read \App\Models\TransacRecurringPattern|null $recurringPattern
  * @method static Builder<static>|Transaction newModelQuery()
  * @method static Builder<static>|Transaction newQuery()
@@ -44,6 +50,8 @@ use Illuminate\Support\Facades\DB;
  * @method static Builder<static>|Transaction whereLine($value)
  * @method static Builder<static>|Transaction whereNotes($value)
  * @method static Builder<static>|Transaction whereOccurredAt($value)
+ * @method static Builder<static>|Transaction whereOccurredAtTime($value)
+ * @method static Builder<static>|Transaction wherePaypalTransactionId($value)
  * @method static Builder<static>|Transaction whereRecurringPatternId($value)
  * @method static Builder<static>|Transaction whereType($value)
  * @method static Builder<static>|Transaction whereUpdatedAt($value)
@@ -66,6 +74,8 @@ class Transaction extends Model
         'recurring_pattern_id',
         'name',
         'description',
+        'occurred_at_time',
+        'is_paypal',
     ];
 
     /**
@@ -103,6 +113,16 @@ class Transaction extends Model
     public function recurringPattern(): HasOne
     {
         return $this->hasOne(TransacRecurringPattern::class, 'id', 'recurring_pattern_id');
+    }
+
+    public function lcl_transaction(): BelongsTo
+    {
+        return $this->belongsTo(Transaction::class, 'paypal_transaction_id', 'id');
+    }
+
+    public function paypal_transaction(): HasOne
+    {
+        return $this->hasOne(Transaction::class, 'id', 'paypal_transaction_id');
     }
 
     public static function getFirstDate()
@@ -150,7 +170,8 @@ class Transaction extends Model
                 {
                     $query->orderBy('appellation');
                 }
-            ]);
+            ])
+            ->whereDoesntHave('paypal_transaction');
 
         if (!empty($filters)) {
             $query = self::applyFilters($filters, $query);
@@ -275,9 +296,10 @@ class Transaction extends Model
     /**
      * @param Transaction $transaction
      * @param bool $with_recurrence
+     * @param string|null $type
      * @return Collection
      */
-    public static function getSimilar(Transaction $transaction, bool $with_recurrence = false): Collection
+    public static function getSimilar(Transaction $transaction, bool $with_recurrence = false, ?string $type = null): Collection
     {
         $query = Transaction::query()
             ->select(['transactions.id', 'amount', 'occurred_at', 'beneficiary_id', 'recurring_pattern_id'])
@@ -295,6 +317,10 @@ class Transaction extends Model
         } else {
             $query->where('amount', '<=', 0.95 * $transaction->amount)
                 ->where('amount', '>=', 1.05 * $transaction->amount);
+        }
+
+        if (!empty($type)) {
+            $query->where('type', $type);
         }
 
         return $query->where('beneficiary_id', $transaction->beneficiary_id)

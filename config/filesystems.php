@@ -47,6 +47,12 @@ return [
             'throw' => true,
             'report' => true,
         ],
+        'paypal' => [
+            'driver' => 'local',
+            'root' => storage_path('paypal'),
+            'throw' => true,
+            'report' => true,
+        ],
         'carrefour' => [
             'driver' => 'local',
             'root' => storage_path('carrefour'),

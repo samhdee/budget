@@ -125,10 +125,19 @@
                 <ul class="dropdown-menu">
                     <li>
                         <a
-                            class="dropdown-item {{ str_starts_with (Route::currentRouteName(), 'import_') ? 'active' : '' }}"
+                            class="dropdown-item {{ Route::currentRouteName() === 'import_index' ? 'active' : '' }}"
                             href="{{ route('import_index') }}"
                         >
                             Import LCL
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            class="dropdown-item {{ str_starts_with (Route::currentRouteName(), 'import_paypal_') ? 'active' : '' }}"
+                            href="{{ route('import_paypal_index') }}"
+                        >
+                            Import Paypal
                         </a>
                     </li>
 

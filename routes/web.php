@@ -4,6 +4,7 @@ use App\Http\Controllers\BeneficiariesController;
 use App\Http\Controllers\CategoriesController;
 use App\Http\Controllers\ComparisonsController;
 use App\Http\Controllers\GoalsController;
+use App\Http\Controllers\ImportPaypalController;
 use App\Http\Controllers\OutingsController;
 use App\Http\Controllers\GraphsController;
 use App\Http\Controllers\GroceriesController;
@@ -141,6 +142,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->group(function () {
             Route::get('/', 'index')->name('import_index');
             Route::post('/store', 'store')->name('import_store');
+        });
+
+    Route::controller(ImportPaypalController::class)
+        ->prefix('import_paypal')
+        ->group(function () {
+            Route::get('/', 'index')->name('import_paypal_index');
+            Route::post('/store', 'store')->name('import_paypal_store');
+            Route::get('/transactions', 'transactions')->name('import_paypal_transactions');
+            Route::post('/transactions/store', 'transactionsStore')->name('import_paypal_transactions_store');
         });
 
     Route::controller(ImportCarrefourStatement::class)

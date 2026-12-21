@@ -51,6 +51,7 @@ if (!function_exists('getTransactionTypeLabel')) {
             TransactionType::check->name => 'Remise chèque',
             TransactionType::withdrawal->name => 'Retrait',
             TransactionType::mortgage->name => 'Prêt',
+            TransactionType::paypal->name => 'PayPal',
             default => 'Autre',
         };
     }

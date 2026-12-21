@@ -24,6 +24,7 @@ use Illuminate\Support\Collection;
  * @property int|null $category_id
  * @property string|null $notes
  * @property int|null $non_recurring
+ * @property int $is_paypal
  * @property-read \App\Models\Category|null $category
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Label> $labels
  * @property-read int|null $labels_count
@@ -37,6 +38,7 @@ use Illuminate\Support\Collection;
  * @method static Builder<static>|Beneficiary whereDescription($value)
  * @method static Builder<static>|Beneficiary whereExpression($value)
  * @method static Builder<static>|Beneficiary whereId($value)
+ * @method static Builder<static>|Beneficiary whereIsPaypal($value)
  * @method static Builder<static>|Beneficiary whereNonRecurring($value)
  * @method static Builder<static>|Beneficiary whereNotes($value)
  * @method static Builder<static>|Beneficiary wherePrettyName($value)
@@ -56,6 +58,7 @@ class Beneficiary extends Model
         'label_id',
         'description',
         'non_recurring',
+        'is_paypal',
     ];
 
     public function transactions(): HasMany

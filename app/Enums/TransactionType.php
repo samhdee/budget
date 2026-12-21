@@ -13,5 +13,6 @@ enum TransactionType: string
     case withdrawal = 'withdrawal';
     case mortgage = 'mortgage';
     case check = 'check';
+    case paypal = 'paypal';
     case other = 'other';
 }

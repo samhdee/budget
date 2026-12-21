@@ -19,6 +19,7 @@
 /storage/pail
 /storage/statements/*.csv
 /storage/statements/parsed/*.csv
+/storage/paypal/**/*.CSV
 /storage/carrefour/*.html
 /storage/carrefour/parsed/*.html
 /storage/picard/*.html

@@ -17,6 +17,7 @@ export default defineConfig({
                 'resources/js/groceries.js',
                 'resources/js/helpers/filters.js',
                 'resources/js/helpers/forms.js',
+                'resources/js/import_paypal.js',
                 'resources/js/outings.js',
                 'resources/js/recurrences.js',
                 'resources/js/labels.js',
